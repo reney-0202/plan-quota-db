@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>套餐额度归档记录</title>
+<!-- 数据来自 ../../db/plan_quota.db 的 archive_* 表，由 scripts/build_pages.py 生成 -->
+<style>
+:root{--bd:#e2e6ec;--bd2:#cfd6e0;--mut:#667085;--acc:#2563eb}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:16px 20px 30px;color:#1f2328;background:#f5f6f8;font-size:14px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:1.45em;margin:0 0 4px}.muted{color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+input,select{padding:7px 10px;border:1px solid var(--bd2);border-radius:8px;background:#fff;min-height:34px}
+input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.kinds{display:inline-flex;border:1px solid var(--bd2);border-radius:9px;overflow:hidden;background:#fff}
+.kinds button{border:0;border-right:1px solid var(--bd);background:#fff;padding:6px 14px;min-height:34px;cursor:pointer}
+.kinds button:last-child{border-right:0}.kinds button:hover{background:#f1f5f9}
+.kinds button.on{background:#1f2937;color:#fff;font-weight:600}
+.navlinks a{text-decoration:none;border:1px solid var(--bd2);padding:5px 10px;border-radius:8px;background:#fff;color:var(--acc)}
+.fontctl{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd2);border-radius:9px;padding:3px 5px;background:#fff}
+.fontctl .fontctl-label{color:var(--mut);font-size:.86em;padding:0 4px}
+.fontctl button{border:1px solid var(--bd);background:#fff;border-radius:6px;min-width:34px;min-height:28px;padding:2px 8px;cursor:pointer}
+.fontctl button:hover:not(:disabled){background:#f1f5f9}.fontctl button:disabled{opacity:.4;cursor:default}
+.fontctl .fontctl-pct{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;font-size:.9em}
+.tblwrap{overflow:auto;max-height:calc(100vh - 40px);border:1px solid var(--bd);border-radius:10px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92em;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+tbody tr:hover td{background:#f8fafc}
+td.num{text-align:right;white-space:nowrap} td.nil{color:#b6bdc9;text-align:center}
+th{background:#f3f5f8;position:sticky;top:0;white-space:nowrap;color:#344054;border-bottom:1px solid var(--bd2);z-index:2}
+tr.src-codingplan td:first-child{border-left:4px solid #2563eb}tr.src-modeldial td:first-child{border-left:4px solid #d97706}tr.src-mozhenzhen td:first-child{border-left:4px solid #059669}
+.srcpill{display:inline-block;border-radius:5px;padding:0 6px;font-size:.9em;border:1px solid var(--bd);background:#fff;white-space:nowrap}
+.srcpill.codingplan{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}.srcpill.modeldial{color:#b45309;border-color:#fde68a;background:#fffbeb}.srcpill.mozhenzhen{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
+a{color:var(--acc)}
+td.clip>div{max-height:4.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+td.clip:hover>div{max-height:none;-webkit-line-clamp:unset}
+td.id{font-size:.9em;color:#475467;white-space:nowrap}
+td.model{min-width:110px}
+@media (max-width:700px){body{padding:10px}}
+</style></head><body>
+<div class="top"><div><h1>套餐额度归档记录（旧数据）</h1>
+<div class="muted">这里只放已下架、历史、归档的旧数据，和当前页面 <a href="subscription_ui.html">subscription_ui.html</a> 分开。每条保留来源、归档时间、来源日期和归档当时的数值。<span class="navlinks"><a href="plan_quota.html">表格版总览</a></span></div><div data-fontctl></div></div>
+<div class="bar">
+<input id="q" type="search" placeholder="搜索：套餐 / 模型 / 对齐键" size="36" autocomplete="off">
+<select id="src"><option value="">全部来源</option></select>
+<select id="batch"><option value="">全部归档批次</option></select>
+<div class="kinds" id="kinds" role="group" aria-label="归档内容"><button type="button" data-k="quota" class="on" aria-pressed="true">模型额度行</button><button type="button" data-k="plans" aria-pressed="false">套餐</button><button type="button" data-k="batches" aria-pressed="false">归档批次</button></div><select id="kind" hidden><option value="quota">模型额度行</option><option value="plans">套餐</option><option value="batches">归档批次</option></select>
+<span id="cnt" class="muted"></span></div>
+<div class="tblwrap"><table id="t"><thead></thead><tbody></tbody></table></div>
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const yi = t => t==null ? '' : (t/1e8).toFixed(3).replace(/\.?0+$/,'');
+[...new Set(D.plans.concat(D.quota).map(r=>r.source))].sort().forEach(s=>{const o=document.createElement('option');o.textContent=s;$('#src').appendChild(o);});
+D.batches.forEach(b=>{const o=document.createElement('option');o.value=b.archive_batch_id;o.textContent='#'+b.archive_batch_id+' '+b.reason;$('#batch').appendChild(o);});
+const COLS = {
+ quota: [['archive_batch_id','批次'],['archived_at','归档时间'],['archive_reason','归档原因'],['source','来源'],['provider','渠道'],['plan_name','套餐（归档时）'],['plan_id','plan_id'],['canonical_plan','对齐键'],['model_name','模型'],['scope','层级'],['h','五小时 Token'],['w','每周 Token'],['m','月 Token'],['myi','月额度(亿)'],['api','API 等值'],['basis_raw','原口径'],['record_status','原记录状态'],['source_date','来源日期'],['fetched_date','抓取日期'],['source_url','原始链接']],
+ plans: [['archive_batch_id','批次'],['archived_at','归档时间'],['archive_reason','归档原因'],['source','来源'],['provider','渠道'],['plan_name','套餐'],['orig_plan_id','plan_id'],['canonical_plan','对齐键'],['variant','变体'],['monthly_price','月费'],['currency','币种'],['price_cny','折合人民币'],['status','原状态'],['source_updated','来源更新'],['fetched_date','抓取日期'],['source_url','原始链接']],
+ batches: [['archive_batch_id','批次'],['archived_at','归档时间'],['reason','原因'],['source','来源'],['plans_count','套餐数'],['quota_count','模型行数'],['note','说明']]
+};
+function render(){
+  const k=$('#kind').value, q=$('#q').value.trim().toLowerCase(), s=$('#src').value, b=$('#batch').value;
+  let rs = D[k].filter(r=>(!s||!r.source||(r.source||'').split(',').includes(s))&&(!b||String(r.archive_batch_id)===b));
+  if(q) rs=rs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+  const cols=COLS[k];
+  $('#t thead').innerHTML='<tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr>';
+  $('#t tbody').innerHTML=rs.map(r=>'<tr class="src-'+esc((r.source||'').split(',')[0])+'">'+cols.map(c=>{const v=r[c[0]];
+    if(c[0]==='source_url'&&v) return '<td><a href="'+esc(v)+'" target="_blank">链接</a></td>';
+    if(c[0]==='source'&&v) return '<td>'+String(v).split(',').map(x=>'<span class="srcpill '+esc(x)+'">'+esc(x)+'</span>').join(' ')+'</td>';
+    if(v==null||v==='') return '<td class="nil" title="无数据">—</td>';
+    if(typeof v==='number') return '<td class="num">'+v.toLocaleString('en-US',{maximumFractionDigits:4})+'</td>';
+    if(c[0]==='model_name') return '<td class="model">'+esc(v)+'</td>';
+    const t=String(v);
+    if(['archive_reason','reason','basis_raw','note'].includes(c[0])&&t.length>40) return '<td class="clip" title="'+esc(t)+'" style="min-width:160px"><div>'+esc(t)+'</div></td>';
+    if(['plan_id','orig_plan_id','canonical_plan'].includes(c[0])) return '<td class="id">'+esc(t)+'</td>';
+    if(c[0]==='archived_at') return '<td style="white-space:nowrap">'+esc(t)+'</td>';
+    return '<td>'+esc(t)+'</td>';}).join('')+'</tr>').join('');
+  $('#cnt').textContent='显示 '+rs.length+' 条';
+}
+['q','src','batch','kind'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.querySelectorAll('#kinds button').forEach(b=>b.onclick=()=>{const k=$('#kind'); k.value=b.dataset.k; k.dispatchEvent(new Event('input'));
+  document.querySelectorAll('#kinds button').forEach(x=>{const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);});});
+render();
+</script><!--FONTCTL-->
+</body></html>

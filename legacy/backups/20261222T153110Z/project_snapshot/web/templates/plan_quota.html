@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>套餐额度合并库</title>
+<style>
+:root{--bd:#e2e6ec;--bd2:#cfd6e0;--mut:#667085;--acc:#2563eb;--accbg:#e8f0fe}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:16px 20px 30px;color:#1f2328;background:#f5f6f8;font-size:14px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:1.45em;margin:0 0 4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input[type=search],input#q,select{padding:7px 10px;border:1px solid var(--bd2);border-radius:8px;background:#fff;min-height:34px}
+input#q:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.tabs{display:inline-flex;border:1px solid var(--bd2);border-radius:9px;overflow:hidden;background:#fff}
+.tabs button{border:0;border-right:1px solid var(--bd);background:#fff;padding:6px 14px;min-height:34px;cursor:pointer}
+.tabs button:last-child{border-right:0}.tabs button:hover{background:#f1f5f9}
+.tabs button.on{background:#1f2937;color:#fff;font-weight:600}
+.navlinks a{text-decoration:none;border:1px solid var(--bd2);padding:5px 10px;border-radius:8px;background:#fff;color:var(--acc)}
+.fontctl{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd2);border-radius:9px;padding:3px 5px;background:#fff}
+.fontctl .fontctl-label{color:var(--mut);font-size:.86em;padding:0 4px}
+.fontctl button{border:1px solid var(--bd);background:#fff;border-radius:6px;min-width:34px;min-height:28px;padding:2px 8px;cursor:pointer}
+.fontctl button:hover:not(:disabled){background:#f1f5f9}.fontctl button:disabled{opacity:.4;cursor:default}
+.fontctl .fontctl-pct{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;font-size:.9em}
+.tblwrap{overflow:auto;max-height:calc(100vh - 40px);border:1px solid var(--bd);border-radius:10px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9em;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+tbody tr:hover td{background:#f8fafc}
+th{background:#f3f5f8;position:sticky;top:0;cursor:pointer;white-space:nowrap;color:#344054;border-bottom:1px solid var(--bd2);z-index:2}
+th.sorted::after{content:attr(data-dir);margin-left:4px;color:var(--acc)}
+td.num{text-align:right;white-space:nowrap}
+td.nil{color:#b6bdc9;text-align:center}
+tr.src-codingplan td:first-child{border-left:4px solid #2563eb}tr.src-modeldial td:first-child{border-left:4px solid #d97706}tr.src-mozhenzhen td:first-child{border-left:4px solid #059669}
+.srcpill{display:inline-block;border-radius:5px;padding:0 6px;font-size:.9em;border:1px solid var(--bd);background:#fff;white-space:nowrap}
+.srcpill.codingplan{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}.srcpill.modeldial{color:#b45309;border-color:#fde68a;background:#fffbeb}.srcpill.mozhenzhen{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
+small{color:#667085} details{margin:8px 0;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:6px 10px} summary{cursor:pointer;color:var(--acc)}
+a{color:var(--acc)}
+td.clip>div{max-height:4.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+td.clip:hover>div{max-height:none;-webkit-line-clamp:unset}
+td.id{font-size:.9em;color:#475467;white-space:nowrap}
+td.model{min-width:110px} .cnt{color:var(--mut)}
+label.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--bd2);border-radius:8px;background:#fff;cursor:pointer}
+@media (max-width:700px){body{padding:10px}}
+</style></head><body>
+<div class="top"><div><h1>套餐实测/精算额度合并库（codingplan.fyi · modeldial.com · mozhenzhen.com）</h1>
+<small>每行是一个来源站的一条“套餐 × 模型”额度，数字保留各站原口径，不做合并。monthly_yi = 每月约可用亿 Token。点表头排序。</small></div><div data-fontctl></div></div>
+<div class="bar"><div class="tabs"><button id="tabQ" class="on" aria-pressed="true">模型级额度</button><button id="tabP" aria-pressed="false">套餐级信息（各站全部套餐）</button></div></div>
+<div class="bar">
+<input id="q" type="search" placeholder="搜索：套餐 / 渠道 / 模型 / 对齐键（按 / 聚焦）" size="40" autocomplete="off">
+<select id="src"><option value="">全部来源</option><option>codingplan</option><option>modeldial</option><option>mozhenzhen</option></select>
+<select id="scope"><option value="">全部层级</option><option value="model">模型级</option><option value="mixed_models">混合模型</option><option value="plan_main_model">套餐主力模型（套餐级）</option></select>
+<span class="navlinks"><a href="subscription_ui.html">订阅档次视图</a> <a href="archive.html">归档数据（旧数据）</a></span>
+<span id="cnt" class="cnt"></span></div>
+<details><summary>数据来源与缺口</summary><div id="meta"></div></details>
+<div class="tblwrap"><table id="t"><thead><tr></tr></thead><tbody></tbody></table></div>
+<div id="pbar" class="bar" style="display:none">
+<select id="psrc"><option value="">全部来源</option><option>codingplan</option><option>modeldial</option><option>mozhenzhen</option></select>
+<label class="chk"><input type="checkbox" id="pmain"> 只看主流套餐（模真真）</label><span id="pcnt" class="cnt"></span></div>
+<div class="tblwrap" id="ptwrap" style="display:none"><table id="pt"><thead><tr></tr></thead><tbody></tbody></table></div>
+<script>
+const D = __DATA__;
+const NUM = new Set(['monthly_price','monthly_yi','five_hour_tokens','weekly_tokens','price_cny','model_count']);
+const cols = [["source","来源"],["provider","渠道"],["plan_name","套餐"],["monthly_price","月费"],["currency","币种"],["canonical_plan","对齐键"],["model_name","模型"],["time_tier","峰谷"],["context_tier","上下文"],["service_tier","服务档"],["scope","层级"],["monthly_yi","月可用(亿)"],["five_hour_tokens","5小时Token"],["weekly_tokens","每周Token"],["basis_class","口径分类"],["basis_raw","原口径"],["record_status","记录状态"],["source_date","来源日期"],["fetched_date","抓取日期"],["source_url","原始链接"],["method_note","说明"]];
+const thead = document.querySelector('#t thead tr');
+cols.forEach((c,i)=>{const th=document.createElement('th');th.textContent=c[1];th.onclick=()=>sortBy(i);thead.appendChild(th);});
+let sortCol=-1, asc=true;
+function isHist(r){return ['historical','archive'].includes(r.record_status);}
+function fmt(v){if(v===null||v===undefined)return '';if(typeof v==='number')return Math.abs(v)>=1e6?v.toExponential(4):(+v.toFixed(4)).toString();return String(v);}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase(), s=document.getElementById('src').value, sc=document.getElementById('scope').value
+  let rs=D.rows.filter(r=>(!s||r.source===s)&&(!sc||r.scope===sc));
+  if(q){rs=rs.filter(r=>[r.provider,r.plan_name,r.model_name,r.model_norm,r.canonical_plan].some(x=>(x||'').toLowerCase().includes(q)));}
+  if(sortCol>=0){const k=cols[sortCol][0];rs.sort((a,b)=>{let x=a[k],y=b[k];if(x===null)return 1;if(y===null)return -1;if(typeof x==='number'&&typeof y==='number')return asc?x-y:y-x;return asc?String(x).localeCompare(String(y)):String(y).localeCompare(String(x));});}
+  else{rs.sort((a,b)=>(a.canonical_plan||'').localeCompare(b.canonical_plan||'')||(a.model_norm||'').localeCompare(b.model_norm||'')||a.source.localeCompare(b.source));}
+  const tb=document.querySelector('#t tbody');tb.innerHTML='';
+  const frag=document.createDocumentFragment();
+  rs.slice(0,3000).forEach(r=>{const tr=document.createElement('tr');tr.className='src-'+r.source+(isHist(r)?' hist':'');
+    cols.forEach(c=>{const td=document.createElement('td');const v=r[c[0]];
+    if(c[0]==='source_url'&&r.source_url){const a=document.createElement('a');a.href=r.source_url;a.textContent='链接';a.target='_blank';td.appendChild(a);}
+    else if(c[0]==='source'){const sp=document.createElement('span');sp.className='srcpill '+v;sp.textContent=v;td.appendChild(sp);}
+    else if(v===null||v===undefined||v===''){td.textContent='—';td.className='nil';td.title='无数据';}
+    else{const txt=NUM.has(c[0])&&typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4}):fmt(v);
+      if(['method_note','basis_raw'].includes(c[0])&&txt.length>60){const d=document.createElement('div');d.textContent=txt;td.appendChild(d);td.className='clip';td.title=txt;td.style.minWidth='220px';}
+      else td.textContent=txt;
+      if(typeof v==='number') td.className='num'; if(['canonical_plan'].includes(c[0])) td.classList.add('id'); if(c[0]==='model_name') td.classList.add('model');}
+    tr.appendChild(td);});
+    frag.appendChild(tr);});
+  tb.appendChild(frag);
+  document.getElementById('cnt').textContent=`显示 ${Math.min(rs.length,3000)} / 匹配 ${rs.length} 条（库内共 ${D.rows.length} 条）`;
+}
+function sortBy(i){if(sortCol===i)asc=!asc;else{sortCol=i;asc=true;}[...thead.children].forEach((th,j)=>{th.classList.toggle('sorted',j===sortCol);th.dataset.dir=j===sortCol?(asc?'▲':'▼'):'';});render();}
+['q','src','scope'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('meta').innerHTML='<b>来源</b><ul>'+D.sources.map(s=>`<li>${s.source}: ${s.data_url} ｜ 许可: ${s.license} ｜ 数据日期: ${s.source_data_date} ｜ 抓取: ${s.fetched_date}<br><small>${s.notes||''}</small></li>`).join('')+'</ul><b>缺口</b><ul>'+D.gaps.map(g=>`<li><b>${g.source}</b> ${g.item}: ${g.detail}</li>`).join('')+'</ul>';
+// ---- 套餐级 ----
+const pcols=[["source","来源"],["provider","渠道"],["plan_name","套餐"],["source_plan_key","来源套餐键"],["canonical_plan","对齐键"],["monthly_price","月费"],["currency","币种"],["price_cny","折合人民币"],["billing_period","计费周期"],["region","地区"],["audience","适用对象"],["purchase_status","购买状态"],["quota_summary","额度说明"],["quota_source","额度口径"],["limit_text","限额规则"],["conditions","限制/条件"],["supported_models","支持模型"],["model_count","模型数"],["mainstream_family","主流家族"],["github_listed","GitHub表收录"],["missing_plan_fields","缺失字段"],["official_url","官方套餐页"],["source_url","原始链接"]];
+const pthead=document.querySelector('#pt thead tr');
+pcols.forEach(c=>{const th=document.createElement('th');th.textContent=c[1];pthead.appendChild(th);});
+let mode='q';
+function renderP(){
+  const q=document.getElementById('q').value.trim().toLowerCase(), s=document.getElementById('psrc').value, m=document.getElementById('pmain').checked;
+  let rs=D.plans.filter(r=>(!s||r.source===s)&&(!m||r.mainstream_family));
+  if(q){rs=rs.filter(r=>[r.provider,r.plan_name,r.source_plan_key,r.canonical_plan,r.supported_models].some(x=>(x||'').toLowerCase().includes(q)));}
+  const tb=document.querySelector('#pt tbody');tb.innerHTML='';const frag=document.createDocumentFragment();
+  rs.forEach(r=>{const tr=document.createElement('tr');tr.className='src-'+r.source;
+    pcols.forEach(c=>{const td=document.createElement('td');const v=r[c[0]];
+      if((c[0]==='source_url'||c[0]==='official_url')&&v){const a=document.createElement('a');a.href=v;a.textContent='链接';a.target='_blank';td.appendChild(a);}
+      else if(c[0]==='source'){const sp=document.createElement('span');sp.className='srcpill '+v;sp.textContent=v;td.appendChild(sp);}
+      else if(v===null||v===undefined||v===''){td.textContent='—';td.className='nil';td.title='无数据';}
+      else{td.textContent=typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4}):fmt(v); if(typeof v==='number') td.className='num';}
+      tr.appendChild(td);});
+    frag.appendChild(tr);});
+  tb.appendChild(frag);
+  document.getElementById('pcnt').textContent=`匹配 ${rs.length} 个套餐（库内共 ${D.plans.length} 个）`;
+}
+function setMode(x){mode=x;const q=x==='q';
+  document.getElementById('t').parentNode.style.display=q?'':'none';document.getElementById('ptwrap').style.display=q?'none':'';
+  [['tabQ',q],['tabP',!q]].forEach(([id,on])=>{const b=document.getElementById(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.getElementById('pbar').style.display=q?'none':'flex';
+  ['src','scope'].forEach(id=>document.getElementById(id).style.display=q?'':'none');
+  document.getElementById('cnt').style.display=q?'':'none';
+  q?render():renderP();}
+document.getElementById('tabQ').onclick=()=>setMode('q');document.getElementById('tabP').onclick=()=>setMode('p');
+['psrc','pmain'].forEach(id=>document.getElementById(id).addEventListener('input',renderP));
+document.getElementById('q').addEventListener('input',()=>{if(mode==='p')renderP();});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.id!=='q'){e.preventDefault();document.getElementById('q').focus();}});
+render();
+</script>
+<!--FONTCTL--></body></html>
