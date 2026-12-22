@@ -1,0 +1,2 @@
+(async()=>{const o={};o.zoom=document.documentElement.style.zoom||'1';const pl=document.querySelector('#plist'); if(pl){o.listDir=getComputedStyle(pl).flexDirection;o.visibleItems=[...pl.children].filter(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight && r.bottom>0;}).length;}
+o.docWiderThanScreen=document.documentElement.scrollWidth>document.documentElement.clientWidth+1; o.scrollW=document.documentElement.scrollWidth;o.clientW=document.documentElement.clientWidth; return o;})()

@@ -1,0 +1,437 @@
+{
+  "name": "plan-quota 01 每小时轻量监测",
+  "flow": [
+    {
+      "id": 10,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://codingplan.fyi/plans.json",
+        "method": "get",
+        "headers": [],
+        "qs": [],
+        "timeout": "40",
+        "parseResponse": false,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": -600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 11,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://codingplan.fyi/platforms.json",
+        "method": "get",
+        "headers": [],
+        "qs": [],
+        "timeout": "40",
+        "parseResponse": false,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": -300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://codingplan.fyi/config.json",
+        "method": "get",
+        "headers": [],
+        "qs": [],
+        "timeout": "40",
+        "parseResponse": false,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 13,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.github.com/repos/mozhenzhen/ai-pricing-and-free-quota/commits?path=data/coding-plans.md&per_page=1",
+        "method": "get",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/vnd.github+json"
+          },
+          {
+            "name": "User-Agent",
+            "value": "plan-quota-db-make"
+          }
+        ],
+        "qs": [],
+        "timeout": "40",
+        "parseResponse": true,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 14,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "plans_md5",
+            "value": "{{md5(10.data)}}"
+          },
+          {
+            "name": "platforms_md5",
+            "value": "{{md5(11.data)}}"
+          },
+          {
+            "name": "config_md5",
+            "value": "{{md5(12.data)}}"
+          },
+          {
+            "name": "mzz_commit_sha",
+            "value": "{{13.data[].sha}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "note": "记录不存在时（首次运行）请在模块设置里不要让错误中断；首次运行会被判定为有变化。"
+      }
+    },
+    {
+      "id": 20,
+      "module": "datastore:GetRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "codingplan_plans_md5",
+        "returnWrapped": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "note": "记录不存在时（首次运行）请在模块设置里不要让错误中断；首次运行会被判定为有变化。"
+      }
+    },
+    {
+      "id": 21,
+      "module": "datastore:GetRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "codingplan_platforms_md5",
+        "returnWrapped": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "note": "记录不存在时（首次运行）请在模块设置里不要让错误中断；首次运行会被判定为有变化。"
+      }
+    },
+    {
+      "id": 22,
+      "module": "datastore:GetRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "codingplan_config_md5",
+        "returnWrapped": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "note": "记录不存在时（首次运行）请在模块设置里不要让错误中断；首次运行会被判定为有变化。"
+      }
+    },
+    {
+      "id": 23,
+      "module": "datastore:GetRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "mozhenzhen_commit_sha",
+        "returnWrapped": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 30,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.github.com/repos/YOUR_GITHUB_OWNER/YOUR_REPO/dispatches",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer YOUR_GITHUB_PAT"
+          },
+          {
+            "name": "Accept",
+            "value": "application/vnd.github+json"
+          },
+          {
+            "name": "X-GitHub-Api-Version",
+            "value": "2022-11-28"
+          },
+          {
+            "name": "User-Agent",
+            "value": "plan-quota-db-make"
+          }
+        ],
+        "qs": [],
+        "contentType": "json",
+        "inputMethod": "jsonString",
+        "jsonStringBodyContent": "{\"event_type\":\"make-hourly-check\",\"client_payload\":{\"sources\":\"codingplan,mozhenzhen_github\",\"plans_md5\":\"{{14.plans_md5}}\",\"mzz_commit_sha\":\"{{14.mzz_commit_sha}}\"}}",
+        "timeout": "40",
+        "parseResponse": true,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 2100,
+          "y": 0
+        }
+      },
+      "filter": {
+        "name": "任一来源哈希/commit 有变化才继续",
+        "conditions": [
+          [
+            {
+              "a": "{{14.plans_md5}}",
+              "b": "{{20.value}}",
+              "o": "text:notequal"
+            }
+          ],
+          [
+            {
+              "a": "{{14.platforms_md5}}",
+              "b": "{{21.value}}",
+              "o": "text:notequal"
+            }
+          ],
+          [
+            {
+              "a": "{{14.config_md5}}",
+              "b": "{{22.value}}",
+              "o": "text:notequal"
+            }
+          ],
+          [
+            {
+              "a": "{{13.data[].sha}}",
+              "b": "{{23.value}}",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "module": "datastore:AddRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "codingplan_plans_md5",
+        "data": {
+          "value": "{{14.plans_md5}}"
+        },
+        "insert": false,
+        "overwrite": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 2400,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 41,
+      "module": "datastore:AddRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "codingplan_platforms_md5",
+        "data": {
+          "value": "{{14.platforms_md5}}"
+        },
+        "insert": false,
+        "overwrite": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 2700,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 42,
+      "module": "datastore:AddRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "codingplan_config_md5",
+        "data": {
+          "value": "{{14.config_md5}}"
+        },
+        "insert": false,
+        "overwrite": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 3000,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 43,
+      "module": "datastore:AddRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": "YOUR_DATASTORE_ID"
+      },
+      "mapper": {
+        "key": "mozhenzhen_commit_sha",
+        "data": {
+          "value": "{{14.mzz_commit_sha}}"
+        },
+        "insert": false,
+        "overwrite": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 3300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "note": "定时：Schedule 设为 Every 60 minutes（每小时）。Data Store 的 4 个 Get a record 若提示记录不存在，请先手动添加这 4 个 key（值为空），或给这些模块加 Ignore 错误处理。"
+  }
+}

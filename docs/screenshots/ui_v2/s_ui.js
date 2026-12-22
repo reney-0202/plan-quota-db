@@ -1,0 +1,21 @@
+(async()=>{const sleep=ms=>new Promise(r=>setTimeout(r,ms));const o={};
+o.zoom=document.documentElement.style.zoom||'1';
+const i=D.products.findIndex(p=>p.name==='MiniMax M Plan'); document.querySelectorAll('#plist .pitem')[i].click(); await sleep(200);
+o.prod=document.querySelector('#content h2').textContent; o.onItem=document.querySelector('#plist .pitem.on span').textContent;
+o.tiers=document.querySelectorAll('.tiercard').length; o.open=document.querySelectorAll('.tiercard.open').length;
+document.querySelectorAll('.tierhead')[1].click(); await sleep(100); o.openAfterOneCollapse=document.querySelectorAll('.tiercard.open').length;
+document.querySelectorAll('.tierhead')[1].click(); await sleep(100); o.openAfterReopen=document.querySelectorAll('.tiercard.open').length;
+document.querySelector('#collapseAll').click(); await sleep(50); o.collapseAll=document.querySelectorAll('.tiercard.open').length;
+document.querySelector('#expandAll').click(); await sleep(50); o.expandAll=document.querySelectorAll('.tiercard.open').length;
+const c=[...document.querySelectorAll('.tiercard')].find(c=>c.querySelectorAll('.srcbar button').length>1);
+const before=c.querySelector('table').innerText; const t=[...c.querySelectorAll('.srcbar button')].find(b=>!b.classList.contains('on')); t.click(); await sleep(150);
+const c2=document.getElementById(c.id); o.switchChanged=c2.querySelector('table').innerText!==before; o.selectedSrc=c2.querySelector('.srcbar button.on').innerText.replace(/\s+/g,' '); o.pressed=c2.querySelector('.srcbar button.on').getAttribute('aria-pressed');
+document.querySelector('#period [data-p="h"]').click(); await sleep(50); o.hlPeriod=[...new Set([...document.querySelectorAll('th.hl')].map(x=>x.childNodes[0].textContent))];
+document.querySelector('#cur [data-c="USD"]').click(); await sleep(50);
+document.querySelector('#view [data-v="matrix"]').click(); await sleep(50); o.matrixSelects=document.querySelectorAll('select.colsrc').length; o.foldHidden=document.querySelector('#foldbtns').style.display==='none';
+const sel=document.querySelector('select.colsrc'); const opts=[...sel.options].map(x=>x.textContent); o.matrixOpts=opts; if(sel.options.length>1){sel.selectedIndex=(sel.selectedIndex+1)%sel.options.length; sel.dispatchEvent(new Event('change')); await sleep(100);} o.matrixAfter=document.querySelector('select.colsrc').value;
+document.querySelector('#view [data-v="tiers"]').click(); await sleep(50);
+const ps=document.querySelector('#ps'); ps.value='glm'; ps.dispatchEvent(new Event('input')); o.search=document.querySelector('#listcnt').textContent; ps.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})); await sleep(100); o.afterEnter=document.querySelector('#content h2').textContent;
+document.querySelector('#psclr').click(); o.afterClear=document.querySelector('#listcnt').textContent;
+o.ui=localStorage.getItem('planquota.ui');
+return o;})()

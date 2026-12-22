@@ -1,0 +1,10 @@
+[
+{"url":"file:///workspace/plan-quota-db/web/subscription_ui.html","script":"s_init.js","shot":"01_subscription_default.png"},
+{"url":"file:///workspace/plan-quota-db/web/subscription_ui.html","script":"s_plus2.js"},
+{"url":"file:///workspace/plan-quota-db/web/subscription_ui.html","script":"s_ui.js","shot":"02_subscription_font130.png"},
+{"url":"file:///workspace/plan-quota-db/web/plan_quota.html","script":"s_sort.js","shot":"03_plan_quota_font130.png"},
+{"url":"file:///workspace/plan-quota-db/web/archive.html","script":"s_minus_archive.js","shot":"04_archive_font120.png"},
+{"url":"file:///workspace/plan-quota-db/web/subscription_ui.html","script":"s_check.js","shot":"05_subscription_narrow.png","w":420,"h":900,"mobile":true},
+{"url":"file:///workspace/plan-quota-db/web/archive.html","script":"s_check.js","shot":"06_archive_narrow.png","w":420,"h":900,"mobile":true},
+{"url":"file:///workspace/plan-quota-db/web/plan_quota.html","script":"s_check.js","shot":"07_plan_quota_narrow.png","w":420,"h":900,"mobile":true}
+]

@@ -1,0 +1,186 @@
+name: update-plan-quota
+
+# 由 Make 通过 repository_dispatch 触发，也可以在 Actions 页面手动运行。
+# 流程：scripts/auto_update.py 采集/筛选/归档保护/rebuild/verify → 校验通过且有改动才提交 → 部署 web/ 到 GitHub Pages → 回调 Make。
+
+on:
+  repository_dispatch:
+    types: [make-hourly-check, make-daily-check, make-manual-update]
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: '来源：all 或逗号分隔 codingplan,mozhenzhen_github,modeldial'
+        required: false
+        default: 'all'
+        type: string
+      dry_run:
+        description: '只检查不写入'
+        required: false
+        default: false
+        type: boolean
+  # 兜底定时：Make Pro 到期后，把下面三行取消注释即可改用纯 GitHub Actions 定时（UTC 时间）。
+  # schedule:
+  #   - cron: '17 * * * *'    # 每小时
+  #   - cron: '30 23 * * *'   # 每天北京时间 07:30
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-plan-quota
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 解析参数
+        id: args
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_SOURCES: ${{ github.event.client_payload.sources }}
+          INPUT_SOURCES: ${{ inputs.sources }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            SOURCES="${INPUT_SOURCES:-all}"
+            DRY="${INPUT_DRY:-false}"
+          else
+            if [ -n "$DISPATCH_SOURCES" ]; then
+              SOURCES="$DISPATCH_SOURCES"
+            elif [ "$ACTION" = "make-daily-check" ]; then
+              SOURCES="all"
+            else
+              SOURCES="codingplan,mozhenzhen_github"
+            fi
+            DRY="false"
+          fi
+          echo "sources=$SOURCES" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY" >> "$GITHUB_OUTPUT"
+          echo "sources=$SOURCES dry_run=$DRY"
+
+      - name: 自动采集、筛选、归档保护、重建与校验
+        id: update
+        env:
+          AUTO_UPDATE_TRIGGER: ${{ github.event_name }}:${{ github.event.action || 'manual' }}
+        run: |
+          set +e
+          if [ "${{ steps.args.outputs.dry_run }}" = "true" ]; then
+            python3 scripts/auto_update.py --sources "${{ steps.args.outputs.sources }}" --dry-run
+          else
+            python3 scripts/auto_update.py --sources "${{ steps.args.outputs.sources }}"
+          fi
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: 读取报告
+        id: report
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = 'automation/last_run_report.json'
+          r = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write('verify_passed=%s\n' % ('true' if r.get('verify_passed') is True else 'false'))
+              f.write('applied=%s\n' % ('true' if r.get('applied') is True else 'false'))
+              f.write('ok=%s\n' % ('true' if r.get('ok') is True else 'false'))
+          print('verify_passed', r.get('verify_passed'), 'applied', r.get('applied'), 'counts', r.get('summary', {}).get('counts'))
+          PY
+
+      - name: 生成 Pages 首页跳转（不改数据页）
+        if: steps.report.outputs.verify_passed == 'true'
+        run: |
+          if [ ! -f web/index.html ]; then
+            printf '%s\n' '<!doctype html>' '<html lang="zh-CN"><head><meta charset="utf-8">' \
+              '<meta http-equiv="refresh" content="0; url=subscription_ui.html">' \
+              '<link rel="canonical" href="subscription_ui.html">' '<title>套餐额度</title></head>' \
+              '<body><a href="subscription_ui.html">进入套餐额度</a></body></html>' > web/index.html
+          fi
+          touch web/.nojekyll
+
+      - name: 提交更新
+        id: commit
+        if: steps.report.outputs.verify_passed == 'true' && steps.args.outputs.dry_run != 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add raw db/plan_quota.db web legacy/backups
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "没有需要提交的改动"
+          else
+            git commit -m "自动更新套餐额度数据（${{ github.event.action || github.event_name }}）"
+            git push origin HEAD:${{ github.event.repository.default_branch }}
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 是否部署
+        id: gate
+        if: always()
+        run: |
+          if [ "${{ steps.report.outputs.verify_passed }}" = "true" ] && [ "${{ steps.args.outputs.dry_run }}" != "true" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 回调 Make
+        if: always()
+        env:
+          MAKE_CALLBACK_WEBHOOK_URL: ${{ secrets.MAKE_CALLBACK_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$MAKE_CALLBACK_WEBHOOK_URL" ]; then echo "未配置 MAKE_CALLBACK_WEBHOOK_URL，跳过回调"; exit 0; fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          p = 'automation/last_run_report.json'
+          r = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'ok': False, 'verify_passed': False, 'errors': ['没有生成报告']}
+          r['workflow_run_url'] = os.environ.get('RUN_URL')
+          r['workflow_status'] = os.environ.get('JOB_STATUS', '')
+          for s in r.get('steps', []):
+              s.pop('stdout_tail', None); s.pop('stderr_tail', None)
+          req = urllib.request.Request(os.environ['MAKE_CALLBACK_WEBHOOK_URL'], data=json.dumps(r, ensure_ascii=False).encode('utf-8'),
+                                       method='POST', headers={'Content-Type': 'application/json'})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  print('回调 Make：HTTP', resp.status)
+          except Exception as e:
+              print('回调 Make 失败：', e)
+          PY
+
+      - name: 校验失败则让工作流失败
+        if: steps.report.outputs.verify_passed != 'true' || steps.update.outputs.exit_code != '0'
+        run: |
+          echo "auto_update 退出码 ${{ steps.update.outputs.exit_code }}，verify_passed=${{ steps.report.outputs.verify_passed }}"
+          exit 1
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

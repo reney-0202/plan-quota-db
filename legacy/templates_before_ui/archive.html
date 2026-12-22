@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>套餐额度归档记录</title>
+<!-- 数据来自 ../../db/plan_quota.db 的 archive_* 表，由 scripts/build_pages.py 生成 -->
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:18px;color:#1f2328;font-size:13px}
+h1{font-size:20px;margin:0 0 6px}.muted{color:#6b7280}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0} input,select{padding:5px;font-size:13px}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid #e5e7eb;padding:4px 6px;vertical-align:top;text-align:left}
+th{background:#f3f4f6;position:sticky;top:0} a{color:#2563eb}
+</style></head><body>
+<h1>套餐额度归档记录（旧数据）</h1>
+<div class="muted">这里只放已下架、历史、归档的旧数据，和当前页面 <a href="subscription_ui.html">subscription_ui.html</a> 分开。每条保留来源、归档时间、来源日期和归档当时的数值。<a href="plan_quota.html">表格版总览</a></div>
+<div class="bar">
+<input id="q" placeholder="搜索：套餐 / 模型 / 对齐键" size="36">
+<select id="src"><option value="">全部来源</option></select>
+<select id="batch"><option value="">全部归档批次</option></select>
+<select id="kind"><option value="quota">模型额度行</option><option value="plans">套餐</option><option value="batches">归档批次</option></select>
+<span id="cnt" class="muted"></span></div>
+<table id="t"><thead></thead><tbody></tbody></table>
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const yi = t => t==null ? '' : (t/1e8).toFixed(3).replace(/\.?0+$/,'');
+[...new Set(D.plans.concat(D.quota).map(r=>r.source))].sort().forEach(s=>{const o=document.createElement('option');o.textContent=s;$('#src').appendChild(o);});
+D.batches.forEach(b=>{const o=document.createElement('option');o.value=b.archive_batch_id;o.textContent='#'+b.archive_batch_id+' '+b.reason;$('#batch').appendChild(o);});
+const COLS = {
+ quota: [['archive_batch_id','批次'],['archived_at','归档时间'],['archive_reason','归档原因'],['source','来源'],['provider','渠道'],['plan_name','套餐（归档时）'],['plan_id','plan_id'],['canonical_plan','对齐键'],['model_name','模型'],['scope','层级'],['h','五小时 Token'],['w','每周 Token'],['m','月 Token'],['myi','月额度(亿)'],['api','API 等值'],['basis_raw','原口径'],['record_status','原记录状态'],['source_date','来源日期'],['fetched_date','抓取日期'],['source_url','原始链接']],
+ plans: [['archive_batch_id','批次'],['archived_at','归档时间'],['archive_reason','归档原因'],['source','来源'],['provider','渠道'],['plan_name','套餐'],['orig_plan_id','plan_id'],['canonical_plan','对齐键'],['variant','变体'],['monthly_price','月费'],['currency','币种'],['price_cny','折合人民币'],['status','原状态'],['source_updated','来源更新'],['fetched_date','抓取日期'],['source_url','原始链接']],
+ batches: [['archive_batch_id','批次'],['archived_at','归档时间'],['reason','原因'],['source','来源'],['plans_count','套餐数'],['quota_count','模型行数'],['note','说明']]
+};
+function render(){
+  const k=$('#kind').value, q=$('#q').value.trim().toLowerCase(), s=$('#src').value, b=$('#batch').value;
+  let rs = D[k].filter(r=>(!s||!r.source||(r.source||'').split(',').includes(s))&&(!b||String(r.archive_batch_id)===b));
+  if(q) rs=rs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+  const cols=COLS[k];
+  $('#t thead').innerHTML='<tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr>';
+  $('#t tbody').innerHTML=rs.map(r=>'<tr>'+cols.map(c=>{const v=r[c[0]]; if(c[0]==='source_url'&&v) return '<td><a href="'+esc(v)+'" target="_blank">链接</a></td>'; return '<td>'+esc(v)+'</td>';}).join('')+'</tr>').join('');
+  $('#cnt').textContent='显示 '+rs.length+' 条';
+}
+['q','src','batch','kind'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+</script></body></html>

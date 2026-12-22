@@ -1,0 +1,1 @@
+(async()=>{const o={};o.before=document.documentElement.style.zoom;document.querySelector('[data-font="0"]').click();o.zoom=document.documentElement.style.zoom||'1';o.pct=document.querySelector('[data-font-pct]').textContent;o.stored=localStorage.getItem('planquota.fontScale');return o;})()

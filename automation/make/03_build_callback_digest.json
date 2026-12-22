@@ -1,0 +1,158 @@
+{
+  "name": "plan-quota 03 构建回调与变更简报",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "YOUR_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "email:ActionSendEmail",
+              "version": 7,
+              "parameters": {
+                "account": "YOUR_EMAIL_CONNECTION_ID"
+              },
+              "mapper": {
+                "to": [
+                  "YOUR_NOTIFY_EMAIL"
+                ],
+                "subject": "【套餐库】数据已更新：新增 {{1.summary.counts.added}} / 消失 {{1.summary.counts.removed}} / 调价 {{1.summary.counts.price_changes}}",
+                "contentType": "text",
+                "content": "套餐额度库已更新。\n\n触发：{{1.trigger}}\n新增套餐：{{1.summary.counts.added}}\n消失套餐：{{1.summary.counts.removed}}\n新标下架：{{1.summary.counts.delisted}}\n价格变化：{{1.summary.counts.price_changes}}\n额度变化：{{1.summary.counts.quota_changes}}\n本次归档套餐：{{1.summary.archived_count}}（其中新快照中消失、先归档保护的 {{1.summary.counts.archived_disappeared}} 个）\n当前表：套餐 {{1.db_after.plans}}，模型行 {{1.db_after.quota_model}}；归档表：套餐 {{1.db_after.archive_plans}}，模型行 {{1.db_after.archive_quota_model}}\n模真真主流套餐待 MCP 复核：{{1.mozhenzhen_mainstream_needs_mcp}}\n校验通过：{{1.verify_passed}}\n运行记录：{{1.workflow_run_url}}",
+                "attachments": []
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -150
+                }
+              },
+              "filter": {
+                "name": "构建成功且有数据变动",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.ok}}",
+                      "b": "true",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.applied}}",
+                      "b": "true",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{1.verify_passed}}",
+                      "b": "true",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "email:ActionSendEmail",
+              "version": 7,
+              "parameters": {
+                "account": "YOUR_EMAIL_CONNECTION_ID"
+              },
+              "mapper": {
+                "to": [
+                  "YOUR_NOTIFY_EMAIL"
+                ],
+                "subject": "【套餐库】自动更新异常，请检查",
+                "contentType": "text",
+                "content": "套餐额度库自动更新异常，线上页面保持上一版。\n\n触发：{{1.trigger}}\nok：{{1.ok}}\nverify_passed：{{1.verify_passed}}\n已回滚：{{1.rolled_back}}\n错误：{{1.errors}}\n警告：{{1.warnings}}\n运行记录：{{1.workflow_run_url}}",
+                "attachments": []
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 150
+                }
+              },
+              "filter": {
+                "name": "失败或校验未通过",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.ok}}",
+                      "b": "true",
+                      "o": "text:notequal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{1.verify_passed}}",
+                      "b": "false",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{1.workflow_status}}",
+                      "b": "failure",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com"
+  }
+}

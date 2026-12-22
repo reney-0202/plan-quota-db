@@ -1,0 +1,739 @@
+{
+  "started_at_utc": "2026-12-22T04:30:54Z",
+  "trigger": "local",
+  "sources": [
+    "codingplan",
+    "mozhenzhen_github",
+    "modeldial"
+  ],
+  "dry_run": true,
+  "skip_fetch": false,
+  "ok": true,
+  "changed": false,
+  "applied": false,
+  "verify_passed": true,
+  "rolled_back": false,
+  "backup_dir": null,
+  "per_source": {
+    "codingplan": {
+      "fetched": true,
+      "accepted": true,
+      "changed": false,
+      "semantic_changed": false,
+      "files": {
+        "codingplan_plans.json": {
+          "old_sha256": "b8efdbb6db72d010be4d46f8befa1be38c0596b2bfa666f13eb79c8cb50493a1",
+          "new_sha256": "b8efdbb6db72d010be4d46f8befa1be38c0596b2bfa666f13eb79c8cb50493a1",
+          "sha256_changed": false,
+          "old_bytes": 3089613,
+          "new_bytes": 3089613
+        },
+        "codingplan_platforms.json": {
+          "old_sha256": "6bd067bdd8bfa2a6fd0a655bbe6dc5e2b946f61f7aae94ac6bd6f30f8ccb4d22",
+          "new_sha256": "6bd067bdd8bfa2a6fd0a655bbe6dc5e2b946f61f7aae94ac6bd6f30f8ccb4d22",
+          "sha256_changed": false,
+          "old_bytes": 57372,
+          "new_bytes": 57372
+        },
+        "codingplan_config.json": {
+          "old_sha256": "d6ab09c9c7e1c146e4925bfd19b4e58ec06eb93ac08f4b111074610cd64c2854",
+          "new_sha256": "d6ab09c9c7e1c146e4925bfd19b4e58ec06eb93ac08f4b111074610cd64c2854",
+          "sha256_changed": false,
+          "old_bytes": 36961,
+          "new_bytes": 36961
+        }
+      },
+      "sha256_changed": false,
+      "old_semantic_sha256": "c3805317564a8d7a2c83bb72e2c2dbc45d27e8de4cf5e04a8cba44038d05f341",
+      "new_semantic_sha256": "c3805317564a8d7a2c83bb72e2c2dbc45d27e8de4cf5e04a8cba44038d05f341",
+      "old_plan_count": 204,
+      "new_plan_count": 204,
+      "invalid_rows_filtered": 0,
+      "diff": {
+        "added": [],
+        "removed": [],
+        "price_changes": [],
+        "quota_changes": [],
+        "status_changes": []
+      }
+    },
+    "mozhenzhen_github": {
+      "fetched": true,
+      "accepted": true,
+      "changed": false,
+      "semantic_changed": false,
+      "github_commit_sha": "ab8c830cfbd12f1046641c35b33ca3aa0f37877b",
+      "github_commit_date": "2026-12-21T02:49:19Z",
+      "source_updated": "2026-12-21 05:15 (UTC+8)",
+      "old_source_updated": "2026-12-21 05:15 (UTC+8)",
+      "files": {
+        "mozhenzhen_github_coding-plans.md": {
+          "old_sha256": "f95974fe6a569027c658158c6cfb839c2949a0a02eb67062b9e1e4c8d419bafb",
+          "new_sha256": "f95974fe6a569027c658158c6cfb839c2949a0a02eb67062b9e1e4c8d419bafb",
+          "sha256_changed": false,
+          "old_bytes": 42410,
+          "new_bytes": 42410
+        }
+      },
+      "sha256_changed": false,
+      "old_semantic_sha256": "8fb1fbbe9bbf68167e96727ba9eeb4d45c89785e06d23aa34dff29c9f044b212",
+      "new_semantic_sha256": "8fb1fbbe9bbf68167e96727ba9eeb4d45c89785e06d23aa34dff29c9f044b212",
+      "old_plan_count": 140,
+      "new_plan_count": 140,
+      "invalid_rows_filtered": 0,
+      "diff": {
+        "added": [],
+        "removed": [],
+        "price_changes": [],
+        "quota_changes": [],
+        "status_changes": []
+      }
+    },
+    "modeldial": {
+      "fetched": true,
+      "accepted": true,
+      "changed": false,
+      "semantic_changed": false,
+      "records_chunk": "/_next/static/chunks/1eon5lp0s0rwg.js",
+      "files": {
+        "modeldial_subscription_records.json": {
+          "old_sha256": "2fdcc174dc57d2a60b76d58464d22052690d5ee7dfb6e165d4373de496662510",
+          "new_sha256": "2fdcc174dc57d2a60b76d58464d22052690d5ee7dfb6e165d4373de496662510",
+          "sha256_changed": false,
+          "old_bytes": 735856,
+          "new_bytes": 735856
+        },
+        "modeldial_overview_cells.json": {
+          "old_sha256": "d8643d456399787d76f55e64d54a36a567c90b5aba2652464e0021f5868c2af9",
+          "new_sha256": "81cda2bf63bb7f94324b611f82b820457ae19fa6c7c76e94ab9799fc114dc7df",
+          "sha256_changed": true,
+          "old_bytes": 50676,
+          "new_bytes": 49910
+        }
+      },
+      "sha256_changed": true,
+      "old_semantic_sha256": "6f822330910d47d32b12114ee70cb1403f65ec778729b1e0486f9d9226ea4558",
+      "new_semantic_sha256": "6f822330910d47d32b12114ee70cb1403f65ec778729b1e0486f9d9226ea4558",
+      "old_plan_count": 154,
+      "new_plan_count": 154,
+      "invalid_rows_filtered": 0,
+      "diff": {
+        "added": [],
+        "removed": [],
+        "price_changes": [],
+        "quota_changes": [
+          {
+            "plan_id": "modeldial:anthropic|Max 20x · Oct 2026",
+            "plan_name": "Ultra",
+            "models_added": [
+              "overview|Opus 5.5总览图默认"
+            ],
+            "models_removed": [
+              "overview|Opus 5.5 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:anthropic|Max 5x · Oct 2026",
+            "plan_name": "Max",
+            "models_added": [
+              "overview|Opus 5.5总览图默认"
+            ],
+            "models_removed": [
+              "overview|Opus 5.5 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:anthropic|Pro · Oct 2026",
+            "plan_name": "Pro",
+            "models_added": [
+              "overview|Opus 5.5总览图默认"
+            ],
+            "models_removed": [
+              "overview|Opus 5.5 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:glm-cn|Lite · China",
+            "plan_name": "国内 · Lite",
+            "models_added": [
+              "overview|GLM-5.4总览图默认"
+            ],
+            "models_removed": [
+              "overview|GLM-5.4 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:glm-cn|Max · China",
+            "plan_name": "国内 · Max",
+            "models_added": [
+              "overview|GLM-5.4总览图默认"
+            ],
+            "models_removed": [
+              "overview|GLM-5.4 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:glm-cn|Pro · China",
+            "plan_name": "国内 · Pro",
+            "models_added": [
+              "overview|GLM-5.4总览图默认"
+            ],
+            "models_removed": [
+              "overview|GLM-5.4 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:google-antigravity|AI Pro · Antigravity",
+            "plan_name": "AI Pro · Antigravity",
+            "models_added": [
+              "overview|Gemini 4 Neon总览图默认"
+            ],
+            "models_removed": [
+              "overview|Gemini 4 Neon 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:google-antigravity|AI Ultra 20×",
+            "plan_name": "AI Ultra 20×",
+            "models_added": [
+              "overview|Gemini 4 Neon总览图默认"
+            ],
+            "models_removed": [
+              "overview|Gemini 4 Neon 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:google-antigravity|AI Ultra 5×",
+            "plan_name": "AI Ultra 5×",
+            "models_added": [
+              "overview|Gemini 4 Neon总览图默认"
+            ],
+            "models_removed": [
+              "overview|Gemini 4 Neon 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:kimi-cn-new|Max",
+            "plan_name": "Max",
+            "models_added": [
+              "overview|K3.1 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|K3.1 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:kimi-cn-new|Plus",
+            "plan_name": "Plus",
+            "models_added": [
+              "overview|K3.1 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|K3.1 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:kimi-cn-new|Pro",
+            "plan_name": "Pro",
+            "models_added": [
+              "overview|K3.1 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|K3.1 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:kimi-cn-new|Ultra",
+            "plan_name": "Ultra",
+            "models_added": [
+              "overview|K3.1 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|K3.1 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo-cn|CN Lite",
+            "plan_name": "国内 · Lite",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo-cn|CN Max",
+            "plan_name": "国内 · Max",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo-cn|CN Pro",
+            "plan_name": "国内 · Pro",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo-cn|CN Standard",
+            "plan_name": "国内 · Standard",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo|Lite",
+            "plan_name": "Lite",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo|Max",
+            "plan_name": "Max",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo|Pro",
+            "plan_name": "Pro",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:mimo|Standard",
+            "plan_name": "Standard",
+            "models_added": [
+              "overview|MiMo V2.6 Pro总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiMo V2.6 Pro 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax-cn|CN Build",
+            "plan_name": "国内 · Build",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax-cn|CN Explore",
+            "plan_name": "国内 · Explore",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax-cn|CN Go",
+            "plan_name": "国内 · Go",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax-cn|国内 · Scale",
+            "plan_name": "国内 · Scale $193.5／月 加入对比",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax|Build",
+            "plan_name": "国际 · Build",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax|Explore",
+            "plan_name": "国际 · Explore",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:minimax|Go",
+            "plan_name": "国际 · Go",
+            "models_added": [
+              "overview|MiniMax M3.1 Flash总览图默认"
+            ],
+            "models_removed": [
+              "overview|MiniMax M3.1 Flash 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:openai|Plus",
+            "plan_name": "Plus",
+            "models_added": [
+              "overview|GPT-6.2 Sol总览图默认"
+            ],
+            "models_removed": [
+              "overview|GPT-6.2 Sol 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:openai|Pro 100",
+            "plan_name": "Pro 100",
+            "models_added": [
+              "overview|GPT-6.2 Sol总览图默认"
+            ],
+            "models_removed": [
+              "overview|GPT-6.2 Sol 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:openai|Pro 200",
+            "plan_name": "Pro 200",
+            "models_added": [
+              "overview|GPT-6.2 Sol总览图默认"
+            ],
+            "models_removed": [
+              "overview|GPT-6.2 Sol 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:openai|Pro 500",
+            "plan_name": "Pro 500",
+            "models_added": [
+              "overview|GPT-6.2 Sol总览图默认"
+            ],
+            "models_removed": [
+              "overview|GPT-6.2 Sol 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:zai|Lite · International",
+            "plan_name": "国际 · Lite",
+            "models_added": [
+              "overview|GLM-5.4总览图默认"
+            ],
+            "models_removed": [
+              "overview|GLM-5.4 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:zai|Max · International",
+            "plan_name": "国际 · Max",
+            "models_added": [
+              "overview|GLM-5.4总览图默认"
+            ],
+            "models_removed": [
+              "overview|GLM-5.4 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          },
+          {
+            "plan_id": "modeldial:zai|Pro · International",
+            "plan_name": "国际 · Pro",
+            "models_added": [
+              "overview|GLM-5.4总览图默认"
+            ],
+            "models_removed": [
+              "overview|GLM-5.4 总览图默认"
+            ],
+            "models_changed": [],
+            "counts": {
+              "added": 1,
+              "removed": 1,
+              "changed": 0
+            }
+          }
+        ],
+        "status_changes": []
+      },
+      "note": "文件有变化，但套餐/价格/额度/状态没有语义变化（时间戳、排序或格式噪音），不更新"
+    }
+  },
+  "summary": {
+    "added": [],
+    "removed": [],
+    "delisted": [],
+    "price_changes": [],
+    "quota_changes": [],
+    "status_changes": [],
+    "disappeared_current_plans": [],
+    "archived_disappeared": [],
+    "archived_count": 0,
+    "counts": {
+      "added": 0,
+      "removed": 0,
+      "delisted": 0,
+      "price_changes": 0,
+      "quota_changes": 0,
+      "status_changes": 0,
+      "disappeared_current_plans": 0,
+      "archived_disappeared": 0
+    }
+  },
+  "mozhenzhen_mainstream_needs_mcp": false,
+  "mozhenzhen_mainstream_review": [],
+  "db_before": {
+    "plans": 443,
+    "quota_model": 3219,
+    "archive_plans": 122,
+    "archive_quota_model": 436
+  },
+  "db_after": {
+    "plans": 443,
+    "quota_model": 3219,
+    "archive_plans": 122,
+    "archive_quota_model": 436
+  },
+  "steps": [
+    {
+      "step": "verify（未改动数据）",
+      "command": "python3 scripts/verify.py",
+      "returncode": 0,
+      "stdout_tail": "PASS 当前表 plans 中旧状态套餐数 = 0\nPASS 当前表 quota_model 中旧状态模型行数 = 0\nPASS 当前模型行里找不到套餐的行数 = 0\nPASS 归档表有记录：归档套餐 122，归档模型行 436\nPASS 归档记录缺来源/归档时间/当时整行的条数 = 0\nINFO 归档模型行中来源日期和抓取日期都为空的条数 = 0\nPASS 同一套餐同时出现在当前表和归档表的数量 = 0\nPASS 归档表中重复的记录组数 = 0\nPASS 归档模型行数值与归档当时整行不一致的条数 = 0\nPASS subscription_ui.html 内嵌数据 = web/data/subscription_ui_data.json（由数据库导出）\nPASS 当前页面里的历史/归档来源数 = 0（来源共 443）\nPASS 当前页面引用的 plan_id 都在当前表：443 个，不在当前表的 0 个\nPASS 当前页面引用了归档套餐的数量 = 0\nPASS plan_quota.html 行数 3219 = 当前模型行 3219，其中旧状态 0\nPASS archive.html 归档套餐 122 / 模型行 436 与归档表一致\n\n结果：全部通过\n",
+      "stderr_tail": ""
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "finished_at_utc": "2026-12-22T04:30:58Z",
+  "exit_code": 0
+}

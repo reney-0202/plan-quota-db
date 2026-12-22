@@ -1,0 +1,6 @@
+[
+{"url":"file:///workspace/plan-quota-db/web/subscription_ui.html","script":"s_plus2.js"},
+{"url":"file:///workspace/plan-quota-db/web/plan_quota.html","script":"s_check.js","shot":"03_plan_quota_font130.png"},
+{"url":"file:///workspace/plan-quota-db/web/archive.html","script":"s_check.js"},
+{"url":"file:///workspace/plan-quota-db/web/subscription_ui.html","script":"s_check.js","shot":"08_subscription_font130_remembered.png"}
+]

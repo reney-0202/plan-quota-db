@@ -1,0 +1,219 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅套餐额度对比（合并 codingplan · modeldial · 模真真）</title>
+<!-- 数据来自 ../db/plan_quota.db，由 scripts/build_pages.py 生成；更新数据请改数据库后重新生成 -->
+<style>
+:root{--bd:#e5e7eb;--mut:#6b7280;--bg:#f7f8fa;--acc:#2563eb}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:var(--bg);color:#1f2328;font-size:13.5px}
+header{padding:18px 22px 8px} h1{font-size:21px;margin:0 0 4px} .sub{color:var(--mut)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:14px;padding:10px 22px 30px}
+aside{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:10px}
+aside input{width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;margin-bottom:8px}
+.plist div{padding:5px 8px;border-radius:6px;cursor:pointer;display:block}
+.plist div small{display:block}
+.plist div:hover{background:#f1f5f9}.plist div.on{background:#e8f0fe;color:var(--acc);font-weight:600}
+.plist small{color:var(--mut);font-weight:400}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 12px;cursor:pointer;font-size:13px}
+.seg button.on{background:#111827;color:#fff}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tiers button{border:1px solid var(--bd);background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer}
+.tiers button.on{border-color:var(--acc);background:#e8f0fe;color:var(--acc);font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:right;vertical-align:top;white-space:nowrap}
+td.note{white-space:normal;min-width:220px;max-width:340px;text-align:left} td.bas{white-space:normal;max-width:170px}
+th{background:#fafafa;color:#374151;font-weight:600;position:sticky;top:0}
+td.l,th.l{text-align:left;white-space:normal}
+.wrap{overflow:auto}
+tr.tierrow td{background:#f8fafc;font-weight:600;cursor:pointer;text-align:left}
+tr.tierrow:hover td{background:#eef2f7}
+.srcbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.srcbar button{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+.srcbar button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.srcbar button.hist{color:var(--mut);border-style:dashed}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid var(--bd);color:#374151;background:#fff}
+.tag.meas{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.tag.der{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
+.tag.main{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}.tag.hist{background:#f3f4f6;color:#6b7280}
+.muted{color:var(--mut)} .small{font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px;margin:6px 0}
+.meta div{font-size:12.5px}
+details{margin-top:8px} summary{cursor:pointer;color:var(--acc)}
+.price{font-size:18px;font-weight:700}
+a{color:var(--acc)}
+.legend span{margin-right:10px}
+</style></head><body>
+<header>
+<h1>订阅套餐额度对比</h1>
+<div class="sub">结构参照 modeldial.com/subscriptions：套餐 → 订阅档次 → 模型 → 五小时 / 每周 / 月额度，附 API 等值与 API 相对月费倍率。数据来自本地合并库（codingplan.fyi、modeldial、模真真），各来源数字分开显示，不合并。</div>
+</header>
+<div class="layout">
+<aside><input id="ps" placeholder="搜索套餐 / 档次 / 模型"><div class="plist" id="plist"></div></aside>
+<main>
+<div class="card">
+ <div class="toolbar">
+  <div class="seg" id="view"><button data-v="tiers" class="on">按档次展开</button><button data-v="matrix">档次对照表</button></div>
+  <div class="seg" id="period"><button data-p="h">五小时</button><button data-p="w">每周</button><button data-p="m" class="on">月 / 平均月</button></div>
+  <div class="seg" id="cur"><button data-c="native" class="on">原币种</button><button data-c="USD">USD</button><button data-c="CNY">CNY</button></div>
+  <a href="archive.html">查看归档数据（旧数据，单独页面）</a>
+  <span class="muted small" id="stat"></span>
+ </div>
+ <div class="legend small muted"><span><span class="tag der">推算</span> 由其他字段算出，悬停看公式</span><span><span class="tag meas">实测</span> 来源口径为实测</span><span><span class="tag main">主力模型</span> 模真真套餐级只列主力模型</span><span>空白 = 来源没有该数据且无法推算</span></div>
+</div>
+<div id="content"></div>
+<div class="card small" id="notes"></div>
+</main></div>
+<script>
+const D = __DATA__;
+const SRC = new Proxy({codingplan:'codingplan.fyi', modeldial:'modeldial', mozhenzhen:'模真真'}, {get:(o,k)=> k in o ? o[k] : (typeof k==='string' ? k : undefined)});
+let curProd = 0, view='tiers', period='m', curMode='native', showHist=false, openTier={}, selSrc={};
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function yi(t){ if(t==null) return ''; const v=t/1e8; return (v>=100?v.toFixed(1):v>=10?v.toFixed(2):v.toFixed(3)).replace(/\.?0+$/,''); }
+function money(v, cur){ if(v==null) return ''; const s = cur==='USD'?'$':cur==='CNY'?'¥':(cur||'')+' '; return s + (Math.abs(v)>=1000? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toLocaleString('en-US',{maximumFractionDigits:2})); }
+function priceTxt(s){ if(s.price==null) return '<span class="muted">价格未提供</span>'; 
+  if(curMode==='native' || s.currency===curMode) return money(s.price, s.currency);
+  if(curMode==='USD' && s.price_usd!=null) return money(s.price_usd,'USD')+' <span class="muted small">('+money(s.price,s.currency)+')</span>';
+  if(curMode==='CNY' && s.price_cny!=null) return money(s.price_cny,'CNY')+(s.currency!=='CNY'?' <span class="muted small">('+money(s.price,s.currency)+')</span>':'');
+  return money(s.price, s.currency); }
+function apiTxt(r, k, s){ const v = r['api_'+k]; if(v==null) return '';
+  let out;
+  if(curMode==='native' || curMode===r.api_cur) out = money(v, r.api_cur);
+  else if(s.rate==null) out = money(v, r.api_cur);
+  else if(r.api_cur==='USD' && curMode==='CNY') out = money(v*s.rate,'CNY');
+  else if(r.api_cur==='CNY' && curMode==='USD') out = money(v/s.rate,'USD');
+  else out = money(v, r.api_cur);
+  if(r.api_derived && k==='m') out += ' <span class="tag der" title="'+esc(r.api_derived)+'">推算</span>';
+  return out; }
+function tokCell(r, k){ const v=r[k]; if(v==null) return ''; let out='≈ '+yi(v)+' 亿';
+  if(k==='m' && r.m_derived) out += ' <span class="tag der" title="'+esc(r.m_derived)+'">推算</span>';
+  if(k==='m' && r.lo!=null && r.hi!=null) out += ' <div class="muted small">区间 '+r.lo+'–'+r.hi+' 亿</div>';
+  return out; }
+function basisTag(r){ let t=''; const b=r.basis||'';
+  if(r.basis_class==='measured') t+='<span class="tag meas">实测</span>';
+  if(r.scope==='plan_main_model') t+='<span class="tag main">主力模型</span>';
+  if(r.scope==='mixed_models') t+='<span class="tag">混合模型</span>';
+  return esc(b)+t; }
+function visibleSources(t){ return t.sources.map((s,i)=>[s,i]).filter(([s])=>showHist || !s.historical); }
+function srcIndex(t){ const vis = visibleSources(t); if(!vis.length) return 0;
+  if(selSrc[t.key]!=null && vis.some(([s,i])=>i===selSrc[t.key])) return selSrc[t.key];
+  if(vis.some(([s,i])=>i===t.default)) return t.default; return vis[0][1]; }
+
+function renderList(){
+  const q = $('#ps').value.trim().toLowerCase();
+  const el = $('#plist'); el.innerHTML='';
+  D.products.forEach((p,i)=>{
+    const hay = (p.name+' '+p.tiers.map(t=>t.name+' '+t.sources.map(s=>s.rows.map(r=>r.model).join(' ')).join(' ')).join(' ')).toLowerCase();
+    if(q && !hay.includes(q)) return;
+    const d=document.createElement('div'); d.className = i===curProd?'on':'';
+    d.innerHTML = '<span>'+esc(p.name)+'</span><small>'+p.tiers.length+' 档 · '+p.sources.map(s=>SRC[s]).join('/')+'</small>';
+    d.onclick=()=>{curProd=i; render();}; el.appendChild(d);
+  });
+}
+function srcButtons(t){
+  const vis = visibleSources(t), idx = srcIndex(t);
+  let h = '<div class="srcbar"><span class="muted small">来源：</span>';
+  vis.forEach(([s,i])=>{ h += '<button data-t="'+esc(t.key)+'" data-i="'+i+'" class="'+(i===idx?'on ':'')+(s.historical?'hist':'')+'">'+esc(s.label)+(s.measured?' <span class="tag meas">实测</span>':'')+'</button>'; });
+  if(vis.length>1) h += '<span class="muted small">共 '+vis.length+' 个来源视图，点击切换；各来源数字不合并</span>';
+  if(t.multi_measured) h += '<span class="tag meas">多个实测来源，分开查看</span>';
+  return h+'</div>';
+}
+function tierPrice(t){ const s = t.sources.find(s=>!s.historical && s.price!=null) || t.sources[0]; return s? priceTxt(s):''; }
+function modelTable(t, s){
+  const rows = s.rows;
+  let h = '<div class="wrap"><table><thead><tr><th class="l">模型</th><th>五小时<br><span class="muted small">亿 Token</span></th><th>每周<br><span class="muted small">亿 Token</span></th><th>月 / 平均月<br><span class="muted small">亿 Token</span></th><th>API 等值 · '+({h:'五小时',w:'每周',m:'月'}[period])+'</th><th>API 等值 · 月</th><th>API / 月费</th><th>每 $1 ≈</th><th class="l">口径</th><th class="l">说明 / 链接</th></tr></thead><tbody>';
+  if(!rows.length) h += '<tr><td class="l muted" colspan="10">该来源在库里没有这个档次的模型额度</td></tr>';
+  rows.forEach(r=>{
+    const tags=[r.time,r.ctx,r.svc].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join('');
+    const mult = r.mult!=null ? r.mult.toFixed(r.mult>=10?0:1)+'×' : '';
+    const multNote = r.mult_src!=null ? ' <span class="muted small" title="模真真原表给出的倍率">原表 '+r.mult_src+'×</span>' : '';
+    const per = r.per_usd!=null ? (r.per_usd/1e4).toLocaleString('en-US',{maximumFractionDigits:0})+' 万 Token' : '';
+    let note = '';
+    if(r.cache) note += '<div class="small muted">缓存 0/50/95/99%：'+r.cache.map(x=>x==null?'—':x).join(' / ')+' 亿</div>';
+    if(r.note) note += '<div class="small muted" title="'+esc(r.note)+'">'+esc(r.note.length>90? r.note.slice(0,90)+'…':r.note)+'</div>';
+    if(r.url) note += '<a class="small" href="'+esc(r.url)+'" target="_blank">来源链接</a> ';
+    if(r.date) note += '<span class="small muted">'+esc(r.date)+'</span>';
+    if(['historical','archive'].includes(r.status)) note += ' <span class="tag hist">'+esc(r.status)+'</span>';
+    h += '<tr><td class="l">'+esc(r.model)+tags+'</td><td>'+tokCell(r,'h')+'</td><td>'+tokCell(r,'w')+'</td><td>'+tokCell(r,'m')+'</td><td>'+apiTxt(r,period,s)+'</td><td>'+(period==='m'?'<span class="muted">同上</span>':apiTxt(r,'m',s))+'</td><td>'+mult+multNote+'</td><td>'+per+'</td><td class="l small bas">'+basisTag(r)+'</td><td class="note">'+note+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+function srcMeta(s){
+  let h='<div class="meta">';
+  h+='<div><span class="muted">来源套餐名：</span>'+esc(s.provider)+' · '+esc(s.plan_name)+(s.variant?' · '+esc(s.variant):'')+'</div>';
+  h+='<div><span class="muted">月费：</span><span class="price">'+priceTxt(s)+'</span> <span class="muted small">／月</span></div>';
+  if(s.status) h+='<div><span class="muted">状态：</span>'+esc(s.status.indexOf('listed（MCP')===0?'在列（来源未给具体购买状态）':s.status)+'</div>';
+  if(s.audience) h+='<div><span class="muted">适用对象：</span>'+esc(s.audience)+'</div>';
+  if(s.quota_summary) h+='<div><span class="muted">额度概述：</span>'+esc(s.quota_summary)+'</div>';
+  if(s.quota_native && s.quota_native!=='{}') h+='<div><span class="muted">原生额度：</span>'+esc(s.quota_native)+'</div>';
+  if(s.limit) h+='<div><span class="muted">限额规则：</span>'+esc(s.limit)+'</div>';
+  h+='<div><span class="muted">来源页：</span>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank">'+esc(s.url)+'</a>':'')+'</div>';
+  h+='</div>';
+  if(s.conditions) h+='<details><summary>限制 / 条件</summary><div class="small" style="white-space:pre-wrap">'+esc(s.conditions)+'</div></details>';
+  return h;
+}
+function renderTiers(p){
+  let h='';
+  p.tiers.forEach(t=>{
+    const open = openTier[t.key]!==false;
+    const idx = srcIndex(t), s = t.sources[idx];
+    const srcs = [...new Set(t.sources.map(x=>SRC[x.source]))].join(' / ');
+    h += '<div class="card"><div class="tierrow" data-t="'+esc(t.key)+'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:16px">'+esc(t.name)+'</b> <span class="muted small">'+esc(t.key)+'</span></div><div><span class="price">'+tierPrice(t)+'</span> <span class="muted small">／月 · 来源 '+esc(srcs)+' · '+(open?'收起 ▲':'展开 ▼')+'</span></div></div>';
+    if(open && s){ h += srcButtons(t) + srcMeta(s) + modelTable(t, s); }
+    h += '</div>';
+  });
+  return h;
+}
+function pickRow(s, norm){ const rs = s.rows.filter(r=>r.norm===norm); return rs; }
+function renderMatrix(p){
+  // 每个档次一列，列为该档次当前选中的来源；行是模型
+  let h='<div class="card"><div class="muted small">每列是一个订阅档次，显示该档次当前选中的来源（在列头切换）。单元格为所选周期的 Token（亿）和 API 等值。</div><div class="wrap"><table><thead><tr><th class="l">模型 ＼ 档次</th>';
+  const cols = p.tiers.map(t=>({t, s:t.sources[srcIndex(t)]}));
+  cols.forEach(({t,s})=>{ h += '<th>'+esc(t.name)+'<div class="price" style="font-size:14px">'+tierPrice(t)+'</div><select data-t="'+esc(t.key)+'" class="colsrc">'+visibleSources(t).map(([x,i])=>'<option value="'+i+'"'+(x===s?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></th>'; });
+  h+='</tr></thead><tbody>';
+  const models=[]; const seen={};
+  cols.forEach(({s})=> s && s.rows.forEach(r=>{ if(!seen[r.norm]){seen[r.norm]=r.disp||r.model; models.push(r.norm);} }));
+  models.forEach(n=>{
+    h += '<tr><td class="l">'+esc(seen[n])+'</td>';
+    cols.forEach(({s})=>{
+      const rs = s? pickRow(s,n):[];
+      if(!rs.length){ h+='<td class="muted">—</td>'; return; }
+      h += '<td>'+rs.map(r=>{ const v=r[period]; let c = v==null? '<span class="muted">无'+({h:'五小时',w:'每周',m:'月'}[period])+'数据</span>' : '≈ '+yi(v)+' 亿';
+        if(period==='m' && r.m_derived) c+=' <span class="tag der" title="'+esc(r.m_derived)+'">推算</span>';
+        const tg=[r.time,r.ctx,r.svc].filter(Boolean).join('/'); if(tg) c+=' <span class="tag">'+esc(tg)+'</span>';
+        const a=apiTxt(r,period,s); if(a) c+='<div class="small">API 等值 '+a+'</div>';
+        if(r.mult!=null && period==='m') c+='<div class="small muted">'+r.mult.toFixed(r.mult>=10?0:1)+'× 月费</div>';
+        return '<div>'+c+'</div>'; }).join('')+'</td>';
+    });
+    h+='</tr>';
+  });
+  return h+'</tbody></table></div></div>';
+}
+function render(){
+  renderList();
+  const p = D.products[curProd];
+  $('#content').innerHTML = '<div class="card"><h2 style="margin:0 0 4px;font-size:18px">'+esc(p.name)+'</h2><div class="muted small">'+p.tiers.length+' 个订阅档次 · 来源：'+p.sources.map(s=>SRC[s]).join('、')+'</div></div>' + (view==='tiers'? renderTiers(p) : renderMatrix(p));
+  document.querySelectorAll('.srcbar button').forEach(b=>b.onclick=()=>{selSrc[b.dataset.t]=+b.dataset.i; render();});
+  document.querySelectorAll('.tierrow').forEach(b=>b.onclick=()=>{const k=b.dataset.t; openTier[k]= openTier[k]===false; render();});
+  document.querySelectorAll('select.colsrc').forEach(b=>b.onchange=()=>{selSrc[b.dataset.t]=+b.value; render();});
+}
+document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>{view=b.dataset.v; document.querySelectorAll('#view button').forEach(x=>x.classList.toggle('on',x===b)); render();});
+document.querySelectorAll('#period button').forEach(b=>b.onclick=()=>{period=b.dataset.p; document.querySelectorAll('#period button').forEach(x=>x.classList.toggle('on',x===b)); render();});
+document.querySelectorAll('#cur button').forEach(b=>b.onclick=()=>{curMode=b.dataset.c; document.querySelectorAll('#cur button').forEach(x=>x.classList.toggle('on',x===b)); render();});
+$('#ps').oninput=renderList;
+const S=D.summary;
+$('#stat').textContent = S.products+' 个套餐 · '+S.tiers+' 个订阅档次 · '+S.rows+' 条模型额度 · '+S.multi_source_tiers+' 个档次有多个来源 · '+S.multi_measured_tiers+' 个档次有多个实测来源';
+$('#notes').innerHTML = '<b>口径与推算说明</b><ul>'+
+ '<li>Token 统一显示为“亿 Token”。modeldial 的月额度是“平均月” = 周额度 × 52 ÷ 12（modeldial 口径说明）。</li>'+
+ '<li>modeldial 的 API 等值（USD）和 modeldial 页面一致，直接取原数据；API / 月费 = 月 API 等值 ÷ 月费（同币种）；每 $1 ≈ 月 Token ÷ 月费（折美元）。</li>'+
+ '<li>模真真：API 等值(¥) = 月额度(亿) × 等效按量单价(¥/亿 Token)，标“推算”。模真真只有月额度，没有五小时和周额度。</li>'+
+ '<li>codingplan.fyi 的“综合单价”是月费 ÷ 月 Token，属于订阅自身单价，不是 API 按量价，所以 codingplan 的 API 等值留空。</li>'+
+ '<li>codingplan 的月口径按套餐不同（例如周 ×4、周 ×2、原生月池），不套用 × 52 ÷ 12；codingplan 缺月额度的 4 行原站标为“未知 / 未量化共享月池”，保持空白。</li>'+
+ '<li>只有周额度、没有月额度的 modeldial 记录，按 平均月 = 周 × 52 ÷ 12 推算；不会用月额度反推周额度或五小时额度。</li>'+
+ '<li>汇率：codingplan 6.8、modeldial ≈'+D.usd_cny.modeldial+'、模真真 '+D.usd_cny.mozhenzhen+'（各站自己的汇率，只用于币种切换显示）。</li>'+
+ '<li>同一订阅档次下的多个来源用按钮切换，数字不合并。旧数据（已下架、历史、归档）不在本页显示，单独放在 archive.html。</li>'+
+ '</ul>';
+render();
+</script></body></html>

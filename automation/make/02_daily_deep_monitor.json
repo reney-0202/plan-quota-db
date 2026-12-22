@@ -1,0 +1,256 @@
+{
+  "name": "plan-quota 02 每日深度采集与线索筛选",
+  "flow": [
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.github.com/repos/YOUR_GITHUB_OWNER/YOUR_REPO/dispatches",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer YOUR_GITHUB_PAT"
+          },
+          {
+            "name": "Accept",
+            "value": "application/vnd.github+json"
+          },
+          {
+            "name": "X-GitHub-Api-Version",
+            "value": "2022-11-28"
+          },
+          {
+            "name": "User-Agent",
+            "value": "plan-quota-db-make"
+          }
+        ],
+        "qs": [],
+        "contentType": "json",
+        "inputMethod": "jsonString",
+        "jsonStringBodyContent": "{\"event_type\":\"make-daily-check\",\"client_payload\":{\"sources\":\"all\"}}",
+        "timeout": "40",
+        "parseResponse": true,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false
+      },
+      "metadata": {
+        "designer": {
+          "x": -600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "YOUR_VENDOR_FEED_URL_1",
+        "method": "get",
+        "headers": [],
+        "qs": [],
+        "timeout": "40",
+        "parseResponse": false,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": -300,
+          "y": -150
+        },
+        "note": "厂商定价页/更新日志 RSS 或页面地址，按需替换；可以复制模块增加更多来源。不要填写 mozhenzhen.com 详情页地址。"
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "YOUR_VENDOR_FEED_URL_2",
+        "method": "get",
+        "headers": [],
+        "qs": [],
+        "timeout": "40",
+        "parseResponse": false,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": -300,
+          "y": 150
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "regexp:Replace",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "value": "{{3.data}} {{4.data}}",
+        "pattern": "<[^>]+>",
+        "replacement": " ",
+        "global": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "YOUR_OPENAI_COMPATIBLE_BASE_URL/chat/completions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer YOUR_LLM_API_KEY"
+          }
+        ],
+        "qs": [],
+        "contentType": "json",
+        "inputMethod": "jsonString",
+        "jsonStringBodyContent": "{\"model\": \"YOUR_LLM_MODEL\", \"temperature\": 0, \"response_format\": {\"type\": \"json_object\"}, \"messages\": [{\"role\": \"system\", \"content\": \"你是套餐数据整理助手。阅读下面的厂商公告/RSS 内容，只提取明确写出的订阅套餐价格和额度变化。输出严格 JSON：{\\\"candidates\\\":[{kind,source,source_plan_key,plan_id,canonical_plan,provider,plan_name,monthly_price,currency,price_cny,region,model_name,scope,five_hour_tokens,weekly_tokens,monthly_tokens,api_equiv_usd_month,basis_class,source_url,source_date,note,confidence}]}。kind 只能是 plan 或 quota；Token 一律换算成整数“个”（1 亿 = 100000000），不能写“亿”；没写明的字段留空，不要推测；已下架、历史或归档的套餐不要输出；confidence 为 0 到 1 的小数。没有相关内容时输出 {\\\"candidates\\\":[]}。\"}, {\"role\": \"user\", \"content\": \"{{substring(5.text; 0; 20000)}}\"}]}",
+        "timeout": "40",
+        "parseResponse": true,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{6.data.choices[].message.content}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{7.candidates}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "module": "email:ActionSendEmail",
+      "version": 7,
+      "parameters": {
+        "account": "YOUR_EMAIL_CONNECTION_ID"
+      },
+      "mapper": {
+        "to": [
+          "YOUR_NOTIFY_EMAIL"
+        ],
+        "subject": "套餐库：今日 AI 线索待审（{{8.provider}} {{8.plan_name}}）",
+        "contentType": "text",
+        "content": "发现一条高置信度候选，请人工核对后再导入。\n厂商：{{8.provider}}\n套餐：{{8.plan_name}}\n类型：{{8.kind}}\n模型：{{8.model_name}}\n月价：{{8.monthly_price}} {{8.currency}}\n月 Token（个）：{{8.monthly_tokens}}\n来源：{{8.source_url}}\n置信度：{{8.confidence}}\n候选内容：\n{\"kind\": \"{{8.kind}}\", \"source\": \"{{8.source}}\", \"source_plan_key\": \"{{8.source_plan_key}}\", \"plan_id\": \"{{8.plan_id}}\", \"provider\": \"{{8.provider}}\", \"plan_name\": \"{{8.plan_name}}\", \"monthly_price\": \"{{8.monthly_price}}\", \"currency\": \"{{8.currency}}\", \"model_name\": \"{{8.model_name}}\", \"five_hour_tokens\": \"{{8.five_hour_tokens}}\", \"weekly_tokens\": \"{{8.weekly_tokens}}\", \"monthly_tokens\": \"{{8.monthly_tokens}}\", \"source_url\": \"{{8.source_url}}\", \"source_date\": \"{{8.source_date}}\", \"note\": \"{{8.note}}\", \"confidence\": \"{{8.confidence}}\"}\n\n核对后可整理成 docs/manual_quota_template.csv 格式，运行 python3 scripts/filter_candidate_csv.py 再 manage.py import-csv。不会自动写入主库。",
+        "attachments": []
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      },
+      "filter": {
+        "name": "只保留高置信度线索",
+        "conditions": [
+          [
+            {
+              "a": "{{8.confidence}}",
+              "b": "0.8",
+              "o": "number:greaterorequal"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "note": "定时：Schedule 设为 Every day 07:30，Scenario 时区设为 Asia/Shanghai（北京时间）。"
+  }
+}

@@ -1,0 +1,23 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const url = process.argv[2], outPrefix = process.argv[3], script = fs.readFileSync(process.argv[4], 'utf8');
+const port = 9300 + Math.floor(Math.random()*500);
+const chrome = spawn('google-chrome', ['--headless=new','--no-sandbox','--disable-gpu',`--remote-debugging-port=${port}`,'--window-size=1600,1500','about:blank'], {stdio:'ignore'});
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+let targets;
+for (let i=0;i<40;i++){ try{ targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if(targets.length) break; }catch{} await sleep(250); }
+const page = targets.find(t=>t.type==='page');
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+await new Promise(r=>ws.onopen=r);
+let id=0; const pending={}; const errors=[];
+ws.onmessage = e => { const m=JSON.parse(e.data); if(m.id && pending[m.id]){pending[m.id](m); delete pending[m.id];} if(m.method==='Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); };
+const send=(method,params={})=>new Promise(r=>{const i=++id; pending[i]=r; ws.send(JSON.stringify({id:i,method,params}));});
+await send('Runtime.enable'); await send('Page.enable');
+await send('Page.navigate',{url}); await sleep(2500);
+const res = await send('Runtime.evaluate',{expression: script, awaitPromise:true, returnByValue:true});
+console.log(JSON.stringify(res.result?.result?.value ?? res.result, null, 1));
+await sleep(800);
+const shot = await send('Page.captureScreenshot',{format:'png'});
+fs.writeFileSync(outPrefix+'.png', Buffer.from(shot.result.data,'base64'));
+console.log('errors:', errors);
+ws.close(); chrome.kill();

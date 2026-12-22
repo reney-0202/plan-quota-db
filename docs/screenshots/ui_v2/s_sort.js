@@ -1,0 +1,1 @@
+(async()=>{document.querySelectorAll('#t thead th')[11].click(); window.scrollTo(0,0); return {sorted:document.querySelector('#t thead th.sorted')?.textContent, rows:document.querySelectorAll('#t tbody tr').length};})()
