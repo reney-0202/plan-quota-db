@@ -1,0 +1,7 @@
+<cursor_untrusted_data_1337 source="CallDynamicTool">
+
+没有找到符合条件（Qwen3.6 Flash · 关键词:阿里·百炼 · 95%缓存 · 目标5亿/月 · 个人版 · 按月费排序）的公开套餐记录。完整套餐比价见：https://mozhenzhen.com/plans
+Structured content (JSON) the tool also returned:
+{"summary":"没有找到符合条件（Qwen3.6 Flash · 关键词:阿里·百炼 · 95%缓存 · 目标5亿/月 · 个人版 · 按月费排序）的公开套餐记录。完整套餐比价见：https://mozhenzhen.com/plans","items":[],"total":0,"covering_count":0,"data_source":"web_plan_compare","observed_at":"2026-12-21","usd_cny":6.7084,"source_url":"https://mozhenzhen.com/plans","model_candidates":[],"official_api_reference":{"model_code":"qwen3.6-flash","model_name":"Qwen3.6 Flash","cache_percent":95,"per_m_cny":1.23,"per_yi_cny":123,"monthly_cost_cny":615,"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing"}}
+
+</cursor_untrusted_data_1337>

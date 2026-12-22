@@ -1,0 +1,7 @@
+<cursor_untrusted_data_1337 source="CallDynamicTool">
+
+没有找到符合条件（Gemini 3.8 Flash · 关键词:Gemini 官网 · 95%缓存 · 目标5亿/月 · 个人版 · 按综合分排序）的公开套餐记录。完整套餐比价见：https://mozhenzhen.com/plans
+Structured content (JSON) the tool also returned:
+{"summary":"没有找到符合条件（Gemini 3.8 Flash · 关键词:Gemini 官网 · 95%缓存 · 目标5亿/月 · 个人版 · 按综合分排序）的公开套餐记录。完整套餐比价见：https://mozhenzhen.com/plans","items":[],"total":0,"covering_count":0,"data_source":"web_plan_compare","observed_at":"2026-12-21","usd_cny":6.7084,"source_url":"https://mozhenzhen.com/plans","model_candidates":[],"official_api_reference":{"model_code":"gemini-3.8-flash","model_name":"Gemini 3.8 Flash","cache_percent":95,"per_m_cny":0.8302,"per_yi_cny":83.02,"monthly_cost_cny":415.1,"url":"https://aistudio.google.com/"}}
+
+</cursor_untrusted_data_1337>

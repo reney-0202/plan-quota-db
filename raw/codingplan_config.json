@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "AI Coding Plan 平台评测与对比",
-    "updateDate": "更新日期 2026.12.20 | 阿里百炼与火山方舟升级 DeepSeek 1214，刷新 Arena 与 Token 消耗率",
+    "updateDate": "更新日期 2026.12.22 | Kimi Code 新增 K3.2 Flash，方舟公布 GLM-5.3 下线安排",
     "subtitle": "智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。<br>涵盖GPT-6.3-Astra、GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型",
     "models": "快速选出当下最适合的平台和使用方式。[加群](https://api.dreamfree.space/c/s/cpfeishulink)参与讨论和获取最新消息",
     "watermarkUrl": "www.codingplan.fyi",
@@ -66,6 +66,15 @@
     "本页面数据仅供参考，价格及权益最终以平台官方公布为准，建议在选择套餐前仔细阅读各平台的官方条款和服务协议"
   ],
   "updates": [
+    {
+      "date": "2026.12.22",
+      "items": [
+        "Kimi Code 新增 K3.2 Flash，Plus 与老会员 Andante 起可用，支持最高 1M 上下文。同步更新 Arena 评分与 Token 消耗率。",
+        "方舟 Coding Plan 与 Agent Plan 的 GLM-5.3 仅限此前用过的订户，计划于 2027 年 1 月 5 日 14:00 停服。",
+        "百炼 Token Plan 新增 Qwen4-35B-A3B。WorkBuddy 桌面端新增 Qwen4 Max 和 MiniMax M4 高速版，DeepSeek V4.1 Flash 升级至 1214 版。",
+        "百度积分制 Lite 至 Max 首购与续费活动延续至 2027 年 1 月 14 日。共绩算力、淘 Token 与超算 Token Plan 已更新模型及报价。"
+      ]
+    },
     {
       "date": "2026.12.20",
       "items": [
