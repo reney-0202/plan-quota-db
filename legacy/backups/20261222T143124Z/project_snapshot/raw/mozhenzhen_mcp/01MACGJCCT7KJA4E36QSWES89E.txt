@@ -1,7 +1,0 @@
-<cursor_untrusted_data_1337 source="CallDynamicTool">
-
-没有找到符合条件（MiniMax-M3 · 关键词:minimax-token-plan-scale · 95%缓存 · 目标5亿/月 · 个人版 · 按综合分排序）的公开套餐记录。完整套餐比价见：https://mozhenzhen.com/plans
-Structured content (JSON) the tool also returned:
-{"summary":"没有找到符合条件（MiniMax-M3 · 关键词:minimax-token-plan-scale · 95%缓存 · 目标5亿/月 · 个人版 · 按综合分排序）的公开套餐记录。完整套餐比价见：https://mozhenzhen.com/plans","items":[],"total":0,"covering_count":0,"data_source":"web_plan_compare","observed_at":"2026-12-21","usd_cny":6.7084,"source_url":"https://mozhenzhen.com/plans","model_candidates":[],"official_api_reference":{"model_code":"MiniMax-M3","model_name":"MiniMax-M3","cache_percent":95,"per_m_cny":0.5355,"per_yi_cny":53.55,"monthly_cost_cny":267.75,"url":"https://platform.minimax.io/"}}
-
-</cursor_untrusted_data_1337>
