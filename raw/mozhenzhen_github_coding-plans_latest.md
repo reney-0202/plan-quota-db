@@ -1,7 +1,7 @@
 # 主流 AI 编程套餐与 Token Plan 横向对比表（95% 缓存场景）
 
 > **AI Coding Plans & Token Plans Benchmark (95% Cache Scenario)** — 同步自 [模真真（Mozhenzhen）](https://mozhenzhen.com/plans)  
-> **更新时间 / Updated**: `2026-12-23 10:21 (UTC+8)` · **参考汇率 / FX**: `1 USD = 6.7121 CNY`  
+> **更新时间 / Updated**: `2026-12-23 20:41 (UTC+8)` · **参考汇率 / FX**: `1 USD = 6.7121 CNY`  
 > **交互比价页 / Live Calculator**: <https://mozhenzhen.com/plans>  
 > **计算前提 / Scenario**: 按典型 Agent 编程场景测算（**95% Prompt 缓存命中**、4.5% 新输入、0.5% 输出）。标注 `缓存不省钱` 的套餐读缓存仍按全量扣减额度，在长上下文编程任务中实际可用量会大幅缩水。
 > 
@@ -11,7 +11,7 @@
 
 | 渠道与档位 / Provider & Tier | 月费 / Monthly | 主力模型 / Top Model | 95%缓存月可用 / Monthly Quota | 等值官价 / API Value | 折算倍数 / Multiple | 数据来源 / Source | 关键提示 / Notes | 实时页 / Live |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Cherry Studio** · Cherry Plus | ¥19.9 | DeepSeek V4.1 Flash 1214 | 4.76亿 (476M) | — | — | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/cherry-plus) · [.md](https://mozhenzhen.com/plans/cherry-plus.md) |
+| **Cherry Studio** · Cherry Plus | ¥19.9 | DeepSeek V4.1 Flash 1214 | 4.76亿 (476M) | ¥80 | **4.0x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/cherry-plus) · [.md](https://mozhenzhen.com/plans/cherry-plus.md) |
 | **GLM 官网** · GLM Lite | ¥118 | GLM-5.4 | 3.00亿 (300M) | ¥721 | **6.1x** | 官方规则 / Official | 夜间折 / Night discount | [详情](https://mozhenzhen.com/plans/subscription-glm-web-glm-lite) · [.md](https://mozhenzhen.com/plans/subscription-glm-web-glm-lite.md) |
 | **GLM 官网** · GLM Pro | ¥538 | GLM-5.4 | 18.02亿 (1802M) | ¥4,324 | **8.0x** | 官方规则 / Official | 夜间折 / Night discount | [详情](https://mozhenzhen.com/plans/subscription-glm-web-glm-pro) · [.md](https://mozhenzhen.com/plans/subscription-glm-web-glm-pro.md) |
 | **GLM 官网** · GLM Max | ¥1,078 | GLM-5.4 | 42.04亿 (4204M) | ¥10,090 | **9.4x** | 官方规则 / Official | 夜间折 / Night discount | [详情](https://mozhenzhen.com/plans/subscription-glm-web-glm-max) · [.md](https://mozhenzhen.com/plans/subscription-glm-web-glm-max.md) |
@@ -41,16 +41,16 @@
 | **京东云 Token Plan** · Standard | ¥159.2 | DeepSeek V4 Flash | 8.21亿 (821M) | ¥138 | **0.9x** | 官方规则 / Official | 缓存不省钱 / Full-rate cache；限时价 / Promo | [详情](https://mozhenzhen.com/plans/jdcloud-token-plan-standard) · [.md](https://mozhenzhen.com/plans/jdcloud-token-plan-standard.md) |
 | **京东云 Token Plan** · Pro | ¥479.2 | DeepSeek V4 Flash | 24.71亿 (2471M) | ¥415 | **0.9x** | 官方规则 / Official | 缓存不省钱 / Full-rate cache；限时价 / Promo | [详情](https://mozhenzhen.com/plans/jdcloud-token-plan-pro) · [.md](https://mozhenzhen.com/plans/jdcloud-token-plan-pro.md) |
 | **京东云 Token Plan** · Max | ¥799.2 | DeepSeek V4 Flash | 41.21亿 (4121M) | ¥692 | **0.9x** | 官方规则 / Official | 缓存不省钱 / Full-rate cache；限时价 / Promo | [详情](https://mozhenzhen.com/plans/jdcloud-token-plan-max) · [.md](https://mozhenzhen.com/plans/jdcloud-token-plan-max.md) |
-| **优云智算 Coding Plan** · Mini 迷你版 | ¥49 | DeepSeek V4.1 Flash 1017 | 0.76亿 (76M) | — | — | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-mini-mini) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-mini-mini.md) |
-| **优云智算 Coding Plan** · Lite 入门版 | ¥99 | DeepSeek V4.1 Flash 1017 | 1.52亿 (152M) | — | — | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-lite-lite) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-lite-lite.md) |
-| **优云智算 Coding Plan** · Basic 基础版 | ¥199 | DeepSeek V4.1 Flash 1017 | 3.04亿 (304M) | — | — | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-basic-basic) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-basic-basic.md) |
-| **优云智算 Coding Plan** · Pro 增强版 | ¥499 | DeepSeek V4.1 Flash 1017 | 7.60亿 (760M) | — | — | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-pro-plus) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-pro-plus.md) |
-| **优云智算 Coding Plan** · Max 高级版 | ¥799 | DeepSeek V4.1 Flash 1017 | 12.40亿 (1240M) | — | — | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-max-advanced) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-max-advanced.md) |
-| **优云智算 Coding Plan** · Ultra 畅享版 | ¥999 | DeepSeek V4.1 Flash 1017 | 15.60亿 (1560M) | — | — | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-ultra-ultra) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-ultra-ultra.md) |
-| **华为云 Token Plan** · Lite | ¥59 | DeepSeek V4.1 Flash 1017 | 0.50亿 (50M) | — | — | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-lite) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-lite.md) |
-| **华为云 Token Plan** · Standard | ¥149 | DeepSeek V4.1 Flash 1017 | 1.30亿 (130M) | — | — | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-standard) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-standard.md) |
-| **华为云 Token Plan** · Pro | ¥399 | DeepSeek V4.1 Flash 1017 | 3.80亿 (380M) | — | — | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-pro) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-pro.md) |
-| **华为云 Token Plan** · Max | ¥799 | DeepSeek V4.1 Flash 1017 | 8.80亿 (880M) | — | — | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-max) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-max.md) |
+| **优云智算 Coding Plan** · Mini 迷你版 | ¥49 | DeepSeek V4.1 Flash 1017 | 0.76亿 (76M) | ¥12.8 | **0.3x** | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-mini-mini) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-mini-mini.md) |
+| **优云智算 Coding Plan** · Lite 入门版 | ¥99 | DeepSeek V4.1 Flash 1017 | 1.52亿 (152M) | ¥25.5 | **0.3x** | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-lite-lite) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-lite-lite.md) |
+| **优云智算 Coding Plan** · Basic 基础版 | ¥199 | DeepSeek V4.1 Flash 1017 | 3.04亿 (304M) | ¥51.1 | **0.3x** | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-basic-basic) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-basic-basic.md) |
+| **优云智算 Coding Plan** · Pro 增强版 | ¥499 | DeepSeek V4.1 Flash 1017 | 7.60亿 (760M) | ¥128 | **0.3x** | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-pro-plus) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-pro-plus.md) |
+| **优云智算 Coding Plan** · Max 高级版 | ¥799 | DeepSeek V4.1 Flash 1017 | 12.40亿 (1240M) | ¥208 | **0.3x** | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-max-advanced) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-max-advanced.md) |
+| **优云智算 Coding Plan** · Ultra 畅享版 | ¥999 | DeepSeek V4.1 Flash 1017 | 15.60亿 (1560M) | ¥262 | **0.3x** | 开源社区 (codingplan·中) | — | [详情](https://mozhenzhen.com/plans/compshare-coding-plan-ultra-ultra) · [.md](https://mozhenzhen.com/plans/compshare-coding-plan-ultra-ultra.md) |
+| **华为云 Token Plan** · Lite | ¥59 | DeepSeek V4.1 Flash 1017 | 0.50亿 (50M) | ¥8.4 | **0.1x** | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-lite) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-lite.md) |
+| **华为云 Token Plan** · Standard | ¥149 | DeepSeek V4.1 Flash 1017 | 1.30亿 (130M) | ¥21.8 | **0.1x** | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-standard) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-standard.md) |
+| **华为云 Token Plan** · Pro | ¥399 | DeepSeek V4.1 Flash 1017 | 3.80亿 (380M) | ¥63.8 | **0.2x** | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-pro) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-pro.md) |
+| **华为云 Token Plan** · Max | ¥799 | DeepSeek V4.1 Flash 1017 | 8.80亿 (880M) | ¥148 | **0.2x** | 开源社区 (codingplan·高) | 缓存不省钱 / Full-rate cache | [详情](https://mozhenzhen.com/plans/huawei-token-plan-max) · [.md](https://mozhenzhen.com/plans/huawei-token-plan-max.md) |
 | **天翼云 编程Token Plan** · 3,000 积分 | ¥29 | DeepSeek V4 Flash | 0.65亿 (64M) | ¥10.8 | **0.4x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/ctyun-coding-token-plan-3-000-credits) · [.md](https://mozhenzhen.com/plans/ctyun-coding-token-plan-3-000-credits.md) |
 | **天翼云 编程Token Plan** · 10,000 积分 | ¥89 | DeepSeek V4 Flash | 2.15亿 (215M) | ¥36.1 | **0.4x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/ctyun-coding-token-plan-10-000-credits) · [.md](https://mozhenzhen.com/plans/ctyun-coding-token-plan-10-000-credits.md) |
 | **天翼云 编程Token Plan** · 25,000 积分 | ¥199 | DeepSeek V4 Flash | 5.38亿 (538M) | ¥90.3 | **0.5x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/ctyun-coding-token-plan-25-000-credits) · [.md](https://mozhenzhen.com/plans/ctyun-coding-token-plan-25-000-credits.md) |
@@ -95,7 +95,7 @@
 | **阿里·百炼 Token Plan** · Pro | ¥312 | Qwen4 Max | 18.61亿 (1860M) | ¥2,000 | **6.4x** | 模真真实测 / Measured | 夜间折 / Night discount | [详情](https://mozhenzhen.com/plans/aliyun-bailian-pro) · [.md](https://mozhenzhen.com/plans/aliyun-bailian-pro.md) |
 | **阿里云百炼 Coding Plan** · Pro 高级套餐 | ¥200 | Qwen3.7 Plus | 1.86亿 (186M) | ¥94.7 | **0.5x** | 开源社区 (realapipricing·中) | — | [详情](https://mozhenzhen.com/plans/alibaba-coding-plan-cn-pro-pro) · [.md](https://mozhenzhen.com/plans/alibaba-coding-plan-cn-pro-pro.md) |
 
-## 2. 海外个人会员与编程套餐 / Global Personal Subscriptions & IDE Plans（58 档）
+## 2. 海外个人会员与编程套餐 / Global Personal Subscriptions & IDE Plans（60 档）
 
 | 渠道与档位 / Provider & Tier | 月费 / Monthly | 主力模型 / Top Model | 95%缓存月可用 / Monthly Quota | 等值官价 / API Value | 折算倍数 / Multiple | 数据来源 / Source | 关键提示 / Notes | 实时页 / Live |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -153,6 +153,8 @@
 | **TRAE 国际版** · Pro | ¥134 ($20) | Gemini 4 Neon | 0.57亿 (57M) | ¥134 | **1.0x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/trae-intl-pro) · [.md](https://mozhenzhen.com/plans/trae-intl-pro.md) |
 | **TRAE 国际版** · Pro+ | ¥403 ($60) | Gemini 4 Neon | 1.70亿 (170M) | ¥403 | **1.0x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/trae-intl-pro-plus) · [.md](https://mozhenzhen.com/plans/trae-intl-pro-plus.md) |
 | **TRAE 国际版** · Ultra | ¥1,342 ($200) | Gemini 4 Neon | 5.67亿 (567M) | ¥1,342 | **1.0x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/trae-intl-ultra) · [.md](https://mozhenzhen.com/plans/trae-intl-ultra.md) |
+| **Vercel Token Pass** · Token Pass | ¥33.6 ($5) | Kimi K3.1 Pro | 0.76亿 (76M) | ¥164 | **4.9x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/token-pass) · [.md](https://mozhenzhen.com/plans/token-pass.md) |
+| **Vercel Token Pass** · Token Pass Plus | ¥134 ($20) | Kimi K3.1 Pro | 1.51亿 (152M) | ¥327 | **2.4x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/vercel-token-pass-token-pass-plus) · [.md](https://mozhenzhen.com/plans/vercel-token-pass-token-pass-plus.md) |
 | **Warp** · Build | ¥134 ($20) | Claude Opus 5.6 | 0.43亿 (43M) | ¥134 | **1.0x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/warp-build) · [.md](https://mozhenzhen.com/plans/warp-build.md) |
 | **Warp** · Max | ¥1,342 ($200) | Claude Opus 5.6 | 4.25亿 (426M) | ¥1,342 | **1.0x** | 官方规则 / Official | — | [详情](https://mozhenzhen.com/plans/warp-max) · [.md](https://mozhenzhen.com/plans/warp-max.md) |
 | **WorkBuddy 国际版** · Pro | ¥67.1 ($10) | GPT-6.2 Sol | 0.69亿 (69M) | ¥109 | **1.6x** | 模真真实测 / Measured | — | [详情](https://mozhenzhen.com/plans/workbuddy-intl-pro) · [.md](https://mozhenzhen.com/plans/workbuddy-intl-pro.md) |
