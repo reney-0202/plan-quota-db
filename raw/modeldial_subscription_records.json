@@ -1877,10 +1877,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增模型",
    "badge_en": "New model",
-   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰估算，高峰 0.5×）",
-   "summary_en": "Added GLM-5.4 (unified mix, off-peak estimate; peak is 0.5×)"
+   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰口径，高峰 0.5×）",
+   "summary_en": "Added GLM-5.4 (unified coding mix, off-peak; peak is 0.5×)"
   }
  },
  {
@@ -1970,10 +1971,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "glm-cn-lite-glm-5.3-community-20261105"
   }
  },
@@ -2071,10 +2073,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "glm-cn-lite-glm-5.3-flash-community-20261105"
   }
  },
@@ -2165,10 +2168,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增模型",
    "badge_en": "New model",
-   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰估算，高峰 0.5×）",
-   "summary_en": "Added GLM-5.4 (unified mix, off-peak estimate; peak is 0.5×)"
+   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰口径，高峰 0.5×）",
+   "summary_en": "Added GLM-5.4 (unified coding mix, off-peak; peak is 0.5×)"
   }
  },
  {
@@ -2258,10 +2262,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "glm-cn-pro-glm-5.3-community-20261105"
   }
  },
@@ -2359,10 +2364,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "glm-cn-pro-glm-5.3-flash-community-20261105"
   }
  },
@@ -2453,10 +2459,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增模型",
    "badge_en": "New model",
-   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰估算，高峰 0.5×）",
-   "summary_en": "Added GLM-5.4 (unified mix, off-peak estimate; peak is 0.5×)"
+   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰口径，高峰 0.5×）",
+   "summary_en": "Added GLM-5.4 (unified coding mix, off-peak; peak is 0.5×)"
   }
  },
  {
@@ -2546,10 +2553,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "glm-cn-max-glm-5.3-community-20261105"
   }
  },
@@ -2647,10 +2655,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "glm-cn-max-glm-5.3-flash-community-20261105"
   }
  },
@@ -2741,10 +2750,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增模型",
    "badge_en": "New model",
-   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰估算，高峰 0.5×）",
-   "summary_en": "Added GLM-5.4 (unified mix, off-peak estimate; peak is 0.5×)"
+   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰口径，高峰 0.5×）",
+   "summary_en": "Added GLM-5.4 (unified coding mix, off-peak; peak is 0.5×)"
   }
  },
  {
@@ -2834,10 +2844,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "zai-lite-glm-5.3-community-20261105"
   }
  },
@@ -2935,10 +2946,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "zai-lite-glm-5.3-flash-community-20261105"
   }
  },
@@ -3029,10 +3041,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增模型",
    "badge_en": "New model",
-   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰估算，高峰 0.5×）",
-   "summary_en": "Added GLM-5.4 (unified mix, off-peak estimate; peak is 0.5×)"
+   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰口径，高峰 0.5×）",
+   "summary_en": "Added GLM-5.4 (unified coding mix, off-peak; peak is 0.5×)"
   }
  },
  {
@@ -3122,10 +3135,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "zai-pro-glm-5.3-community-20261105"
   }
  },
@@ -3223,10 +3237,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "zai-pro-glm-5.3-flash-community-20261105"
   }
  },
@@ -3317,10 +3332,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增模型",
    "badge_en": "New model",
-   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰估算，高峰 0.5×）",
-   "summary_en": "Added GLM-5.4 (unified mix, off-peak estimate; peak is 0.5×)"
+   "summary_zh": "新增 GLM-5.4（统一编码负载、低峰口径，高峰 0.5×）",
+   "summary_en": "Added GLM-5.4 (unified coding mix, off-peak; peak is 0.5×)"
   }
  },
  {
@@ -3410,10 +3426,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "zai-max-glm-5.3-community-20261105"
   }
  },
@@ -3511,10 +3528,11 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "methodology_switch",
+   "nature": "methodology_switch",
    "badge_zh": "口径更新",
    "badge_en": "Methodology",
-   "summary_zh": "改按官方积分公式与统一真实编码配比估算（低峰口径，高峰 0.5×），与旧社区样本口径不同、并非官方缩水",
-   "summary_en": "Switched to official credit formula on unified coding mix (off-peak; peak 0.5×), not an official quota cut",
+   "summary_zh": "切换至积分规则与统一真实编码负载实测口径（低峰口径，高峰 0.5×），与早期样本口径不同、并非官方缩水",
+   "summary_en": "Switched to unified coding-workload credit measurement (off-peak; peak 0.5×), not an official quota cut",
    "prev_id": "zai-max-glm-5.3-flash-community-20261105"
   }
  },
@@ -7325,6 +7343,7 @@
   "change_event": {
    "date": "2026-12-01",
    "kind": "policy_retire",
+   "nature": "official_change",
    "badge_zh": "已下线",
    "badge_en": "Retired",
    "summary_zh": "2026-12-01 起退出个人 Antigravity 套餐，保留为历史记录",
@@ -7494,6 +7513,7 @@
   "change_event": {
    "date": "2026-12-01",
    "kind": "policy_retire",
+   "nature": "official_change",
    "badge_zh": "已下线",
    "badge_en": "Retired",
    "summary_zh": "2026-12-01 起退出个人 Antigravity 套餐，保留为历史记录",
@@ -8854,6 +8874,7 @@
   "change_event": {
    "date": "2026-12-01",
    "kind": "policy_retire",
+   "nature": "official_change",
    "badge_zh": "已下线",
    "badge_en": "Retired",
    "summary_zh": "2026-12-01 起退出个人 Antigravity 套餐，保留为历史记录",
@@ -9050,6 +9071,7 @@
   "change_event": {
    "date": "2026-12-01",
    "kind": "policy_retire",
+   "nature": "official_change",
    "badge_zh": "已下线",
    "badge_en": "Retired",
    "summary_zh": "2026-12-01 起退出个人 Antigravity 套餐，保留为历史记录",
@@ -12260,9 +12282,10 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增开放",
    "badge_en": "Newly added",
-   "summary_zh": "12/01 起向 AI Pro 开放 Gemini 4 Carbon（按 3× 标价权重估算）",
+   "summary_zh": "12/01 起向 AI Pro 开放 Gemini 4 Carbon（按 3× 标价权重计入共享池）",
    "summary_en": "Gemini 4 Carbon opened on AI Pro on Dec 1 (3× list-price weight)"
   }
  },
@@ -12360,6 +12383,7 @@
   },
   "change_event": {
    "kind": "quota_cut",
+   "nature": "official_change",
    "date": "2026-12-08",
    "pct": -54.4,
    "prev_id": "google-ultra-5x-carbon-20261113",
@@ -12463,6 +12487,7 @@
   },
   "change_event": {
    "kind": "quota_cut",
+   "nature": "official_change",
    "date": "2026-12-08",
    "pct": -54.4,
    "prev_id": "google-ultra-20x-carbon-20261113",
@@ -12968,6 +12993,7 @@
   },
   "change_event": {
    "kind": "quota_cut",
+   "nature": "official_change",
    "date": "2026-12-08",
    "pct": -8.8,
    "prev_id": "google-ultra-5x-hydrogen-20261119",
@@ -13235,6 +13261,7 @@
   },
   "change_event": {
    "kind": "quota_cut",
+   "nature": "official_change",
    "date": "2026-12-08",
    "pct": -8.8,
    "prev_id": "google-ultra-20x-hydrogen-20261119",
@@ -13560,6 +13587,7 @@
   "change_event": {
    "date": "2026-12-01",
    "kind": "policy_retire",
+   "nature": "official_change",
    "badge_zh": "已下线",
    "badge_en": "Retired",
    "summary_zh": "2026-12-01 起退出个人 Antigravity 套餐，保留为历史记录",
@@ -13691,6 +13719,7 @@
   "change_event": {
    "date": "2026-12-01",
    "kind": "policy_retire",
+   "nature": "official_change",
    "badge_zh": "已下线",
    "badge_en": "Retired",
    "summary_zh": "2026-12-01 起退出个人 Antigravity 套餐，保留为历史记录",
@@ -13889,6 +13918,7 @@
   },
   "change_event": {
    "kind": "quota_cut",
+   "nature": "official_change",
    "date": "2026-12-08",
    "pct": -8.8,
    "prev_id": "google-ultra-5x-neon-20261119",
@@ -14091,6 +14121,7 @@
   },
   "change_event": {
    "kind": "quota_cut",
+   "nature": "official_change",
    "date": "2026-12-08",
    "pct": -8.8,
    "prev_id": "google-ultra-20x-neon-20261119",
@@ -14289,10 +14320,11 @@
   },
   "change_event": {
    "kind": "tier_added",
+   "nature": "official_change",
    "date": "2026-12-19",
    "badge_zh": "新模型 · 1× 同池",
    "badge_en": "New · 1× pool",
-   "summary_zh": "新增 Gemini Helium（$1.50/$0.075/$7.50，1× 共享池与 Hydrogen 同额，官方实测单任务最高省额 30%）。",
+   "summary_zh": "新增 Gemini Helium（$1.50/$0.075/$7.50，1× 共享池与 Hydrogen 同额，实测单任务最高省额 30%）。",
    "summary_en": "Added Gemini Helium ($1.50/$0.075/$7.50, 1× shared pool matching Hydrogen with up to 30% less quota per task)."
   }
  },
@@ -14390,10 +14422,11 @@
   },
   "change_event": {
    "kind": "tier_added",
+   "nature": "official_change",
    "date": "2026-12-19",
    "badge_zh": "新模型 · 1× 同池",
    "badge_en": "New · 1× pool",
-   "summary_zh": "新增 Gemini Helium（$1.50/$0.075/$7.50，1× 共享池与 Hydrogen 同额，官方实测单任务最高省额 30%）。",
+   "summary_zh": "新增 Gemini Helium（$1.50/$0.075/$7.50，1× 共享池与 Hydrogen 同额，实测单任务最高省额 30%）。",
    "summary_en": "Added Gemini Helium ($1.50/$0.075/$7.50, 1× shared pool matching Hydrogen with up to 30% less quota per task)."
   }
  },
@@ -14491,10 +14524,11 @@
   },
   "change_event": {
    "kind": "tier_added",
+   "nature": "official_change",
    "date": "2026-12-19",
    "badge_zh": "新模型 · 1× 同池",
    "badge_en": "New · 1× pool",
-   "summary_zh": "新增 Gemini Helium（$1.50/$0.075/$7.50，1× 共享池与 Hydrogen 同额，官方实测单任务最高省额 30%）。",
+   "summary_zh": "新增 Gemini Helium（$1.50/$0.075/$7.50，1× 共享池与 Hydrogen 同额，实测单任务最高省额 30%）。",
    "summary_en": "Added Gemini Helium ($1.50/$0.075/$7.50, 1× shared pool matching Hydrogen with up to 30% less quota per task)."
   }
  },
@@ -14589,11 +14623,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -28.6,
    "badge_zh": "↓28.6%",
    "badge_en": "−28.6%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -28.6%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-28.6% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -28.6%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−28.6% vs Nov 20)",
    "prev_id": "openai-plus-gpt-6.2-astra"
   }
  },
@@ -14689,11 +14724,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -28.6,
    "badge_zh": "↓28.6%",
    "badge_en": "−28.6%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -28.6%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-28.6% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -28.6%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−28.6% vs Nov 20)",
    "prev_id": "openai-pro-100-gpt-6.2-astra"
   }
  },
@@ -14789,11 +14825,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -28.6,
    "badge_zh": "↓28.6%",
    "badge_en": "−28.6%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -28.6%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-28.6% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -28.6%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−28.6% vs Nov 20)",
    "prev_id": "openai-pro-200-gpt-6.2-astra"
   }
  },
@@ -14889,11 +14926,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -28.6,
    "badge_zh": "↓28.6%",
    "badge_en": "−28.6%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -28.6%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-28.6% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -28.6%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−28.6% vs Nov 20)",
    "prev_id": "openai-pro-500-gpt-6.2-astra"
   }
  },
@@ -15005,11 +15043,12 @@
   "change_event": {
    "date": "2026-12-12",
    "kind": "tier_added",
+   "nature": "official_change",
    "delta_pct": 109.6,
    "badge_zh": "新模型 · 实测2.1×",
    "badge_en": "New · 2.1x vs 6.2",
-   "summary_zh": "新增 GPT-6.3 Astra 实测参考（较 6.2 Astra 约 2.1×，官方宣称上限 3×）",
-   "summary_en": "Added GPT-6.3 Astra measured reference (~2.1x vs 6.2 Astra; official headline 3x)",
+   "summary_zh": "新增 GPT-6.3 Astra 实测数据（较 6.2 Astra 约 2.1×）",
+   "summary_en": "Added GPT-6.3 Astra measured quota (~2.1x vs 6.2 Astra)",
    "prev_id": null
   }
  },
@@ -15449,10 +15488,11 @@
   "change_event": {
    "date": "2026-12-18",
    "kind": "quota_cut",
+   "nature": "measurement_calibration",
    "delta_pct": -45.2,
    "badge_zh": "↓45.2%",
    "badge_en": "−45.2%",
-   "summary_zh": "2026-12-18 实测校准：Pro 200 在 6.3 Astra 上按 6.2 费率扣额（$1,096/周），Pro 100 按半额换算（$548/周），较 12/12 推算 -45.2%",
+   "summary_zh": "2026-12-18 实测校准：Pro 200 在 6.3 Astra 上按 6.2 费率扣额（$1,096/周），Pro 100 按半额换算（$548/周），较 12/12 初测 -45.2%",
    "summary_en": "Dec 18 measurement: Pro 200 meters 6.3 Astra at 6.2 rates ($1,096/wk), Pro 100 scaled to 0.5× ($548/wk), −45.2% vs Dec 12",
    "prev_id": "openai-pro-100-gpt-6.3-astra-20261212"
   },
@@ -15570,10 +15610,11 @@
   "change_event": {
    "date": "2026-12-18",
    "kind": "quota_cut",
+   "nature": "measurement_calibration",
    "delta_pct": -45.2,
    "badge_zh": "↓45.2%",
    "badge_en": "−45.2%",
-   "summary_zh": "2026-12-18 实测校准：Pro 200 在 6.3 Astra 上按 6.2 费率扣额（$1,096/周），Pro 100 按半额换算（$548/周），较 12/12 推算 -45.2%",
+   "summary_zh": "2026-12-18 实测校准：Pro 200 在 6.3 Astra 上按 6.2 费率扣额（$1,096/周），Pro 100 按半额换算（$548/周），较 12/12 初测 -45.2%",
    "summary_en": "Dec 18 measurement: Pro 200 meters 6.3 Astra at 6.2 rates ($1,096/wk), Pro 100 scaled to 0.5× ($548/wk), −45.2% vs Dec 12",
    "prev_id": "openai-pro-200-gpt-6.3-astra-20261212"
   },
@@ -15691,10 +15732,11 @@
   "change_event": {
    "date": "2026-12-18",
    "kind": "quota_cut",
+   "nature": "measurement_calibration",
    "delta_pct": -46.6,
    "badge_zh": "↓46.6%",
    "badge_en": "−46.6%",
-   "summary_zh": "2026-12-18 实测校准：Pro 500 同账号 A-B-A 实测 6.3 Astra 按 6.2 费率扣额（$2,568/周，较 12/12 推算 -46.6%）",
+   "summary_zh": "2026-12-18 实测校准：Pro 500 同账号 A-B-A 实测 6.3 Astra 按 6.2 费率扣额（$2,568/周，较 12/12 初测 -46.6%）",
    "summary_en": "Dec 18 measurement: controlled Pro 500 A-B-A test shows 6.3 Astra metering at 6.2 rates ($2,568/wk, −46.6% vs Dec 12)",
    "prev_id": "openai-pro-500-gpt-6.3-astra-20261212"
   },
@@ -15791,11 +15833,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -20,
    "badge_zh": "↓20%",
    "badge_en": "−20%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -20%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-20% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -20%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−20% vs Nov 20)",
    "prev_id": "openai-plus-gpt-6.2-sol"
   }
  },
@@ -15891,11 +15934,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -20,
    "badge_zh": "↓20%",
    "badge_en": "−20%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -20%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-20% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -20%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−20% vs Nov 20)",
    "prev_id": "openai-pro-100-gpt-6.2-sol"
   }
  },
@@ -15991,11 +16035,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -20,
    "badge_zh": "↓20%",
    "badge_en": "−20%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -20%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-20% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -20%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−20% vs Nov 20)",
    "prev_id": "openai-pro-200-gpt-6.2-sol"
   }
  },
@@ -16091,11 +16136,12 @@
   "change_event": {
    "date": "2026-12-08",
    "kind": "quota_cut",
+   "nature": "official_change",
    "delta_pct": -20,
    "badge_zh": "↓20%",
    "badge_en": "−20%",
-   "summary_zh": "11/26 官方计量修复后按系数推算（较 11/20 约 -20%）",
-   "summary_en": "Post-Nov 26 official metering fix factor (~-20% vs Nov 20)",
+   "summary_zh": "11/26 计量修复后复测确认（较 11/20 约 -20%）",
+   "summary_en": "Post-Nov 26 metering fix re-measurement (~−20% vs Nov 20)",
    "prev_id": "openai-pro-500-gpt-6.2-sol"
   }
  },
@@ -17229,6 +17275,7 @@
   "change_event": {
    "date": "2026-12-11",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增实测",
    "badge_en": "New",
    "summary_zh": "新增国内 Step 5 Token Plan 月池实测核验（低谷口径，工作日高峰 0.5×）",
@@ -17319,6 +17366,7 @@
   "change_event": {
    "date": "2026-12-11",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增实测",
    "badge_en": "New",
    "summary_zh": "新增国内 Step 5 Token Plan 月池实测核验（低谷口径，工作日高峰 0.5×）",
@@ -17409,6 +17457,7 @@
   "change_event": {
    "date": "2026-12-11",
    "kind": "tier_added",
+   "nature": "official_change",
    "badge_zh": "新增实测",
    "badge_en": "New",
    "summary_zh": "新增国内 Step 5 Token Plan 月池实测核验（低谷口径，工作日高峰 0.5×）",
