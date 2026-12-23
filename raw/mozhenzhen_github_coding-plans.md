@@ -1,7 +1,7 @@
 # AI Coding Plans & Token Plans Benchmark (95% Cache Scenario)
 # 主流 AI 编程套餐与 Token Plan 横向对比表（95% 缓存场景）
 
-> **Updated / 更新时间**: `2026-12-22 22:33 (UTC+8)` · **FX / 参考汇率**: `1 USD = 6.7121 CNY`  
+> **Updated / 更新时间**: `2026-12-23 10:21 (UTC+8)` · **FX / 参考汇率**: `1 USD = 6.7121 CNY`  
 > **Live Interactive Calculator / 实时交互比价页**: <https://mozhenzhen.com/plans> · English portal: <https://mozhenzhen.com/en>  
 > **Scenario / 计算前提**: Typical agentic coding workload with **95% prompt cache hit rate** and **0.5% output share** (the remaining 4.5% is fresh input). Plans marked `Cache counts full / 缓存不省钱` deduct cached tokens at full rate and lose significant effective quota in long-context coding sessions.
 > 
@@ -78,10 +78,10 @@
 | **百度千帆 Token Plan（积分制）** · Max | ¥600 | GLM-5.3-Flash | 61.45亿 (6145M) | ¥1,650 | **2.8x** | Tested by MoZhenZhen / 实测 | — | [Detail](https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-max) · [.md](https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-max.md) |
 | **移动云 Coding Plan** · 轻享版 | ¥39.9 | DeepSeek V4 Flash | 0.35亿 (35M) | ¥5.9 | **0.1x** | Official Formula / 官方规则 | Cache counts full / 缓存不省钱 | [Detail](https://mozhenzhen.com/plans/ecloud-coding-plan) · [.md](https://mozhenzhen.com/plans/ecloud-coding-plan.md) |
 | **移动云 Coding Plan** · 专业版 | ¥199.9 | DeepSeek V4 Flash | 1.80亿 (180M) | ¥30.2 | **0.2x** | Official Formula / 官方规则 | Cache counts full / 缓存不省钱 | [Detail](https://mozhenzhen.com/plans/ecloud-coding-plan-pro) · [.md](https://mozhenzhen.com/plans/ecloud-coding-plan-pro.md) |
-| **腾讯云 Hy Token Plan** · Lite | ¥28 | Hy4 | 0.43亿 (43M) | ¥28 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-lite) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-lite.md) |
-| **腾讯云 Hy Token Plan** · Standard | ¥78 | Hy4 | 1.21亿 (121M) | ¥78 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-standard) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-standard.md) |
-| **腾讯云 Hy Token Plan** · Pro | ¥238 | Hy4 | 3.69亿 (369M) | ¥238 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-pro) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-pro.md) |
-| **腾讯云 Hy Token Plan** · Max | ¥468 | Hy4 | 7.26亿 (726M) | ¥468 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-max) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-max.md) |
+| **腾讯云 Hy Token Plan** · Lite | ¥28 | Hy4 | 0.87亿 (87M) | ¥56 | **2.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-lite) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-lite.md) |
+| **腾讯云 Hy Token Plan** · Standard | ¥78 | Hy4 | 2.42亿 (242M) | ¥156 | **2.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-standard) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-standard.md) |
+| **腾讯云 Hy Token Plan** · Pro | ¥238 | Hy4 | 7.38亿 (738M) | ¥476 | **2.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-pro) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-pro.md) |
+| **腾讯云 Hy Token Plan** · Max | ¥468 | Hy4 | 14.51亿 (1451M) | ¥936 | **2.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-hy-token-plan-max) · [.md](https://mozhenzhen.com/plans/tencent-hy-token-plan-max.md) |
 | **腾讯云 Token Plan** · Lite | ¥39 | MiniMax-M4 | 0.64亿 (64M) | ¥39 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-token-plan-personal-lite) · [.md](https://mozhenzhen.com/plans/tencent-token-plan-personal-lite.md) |
 | **腾讯云 Token Plan** · Standard | ¥99 | MiniMax-M4 | 1.62亿 (162M) | ¥99 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-token-plan-personal-standard) · [.md](https://mozhenzhen.com/plans/tencent-token-plan-personal-standard.md) |
 | **腾讯云 Token Plan** · Pro | ¥299 | MiniMax-M4 | 4.90亿 (490M) | ¥299 | **1.0x** | Official Formula / 官方规则 | — | [Detail](https://mozhenzhen.com/plans/tencent-token-plan-personal-pro) · [.md](https://mozhenzhen.com/plans/tencent-token-plan-personal-pro.md) |
