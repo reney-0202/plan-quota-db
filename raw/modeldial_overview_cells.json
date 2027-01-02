@@ -502,29 +502,86 @@
  {
   "table": 2,
   "group": "Grok",
-  "plan_head": "SuperGrok · 旧订阅 $30／月 加入对比",
+  "plan_head": "Plus · 共享数据开 $8／月 加入对比",
   "model": "Grok 4.7",
-  "text": "≈4.85亿 Token/月API 等值 ≈ $196.1每 $1 ≈ 1,618 万 Token",
-  "calc_row": "xai-supergrok",
-  "title": "计算 Grok SuperGrok · 旧订阅 Grok 4.7 的用量"
+  "text": "≈0.72亿 Token/月API 等值 ≈ $85新档位 · 共享周池每 $1 ≈ 903 万 Token",
+  "calc_row": "xai-plus-on-grok-4.7-20270101",
+  "title": "计算 Grok Plus · 共享数据开 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
  },
  {
   "table": 2,
   "group": "Grok",
-  "plan_head": "SuperGrok Plus · 旧订阅 $100／月 加入对比",
+  "plan_head": "Premium · 共享数据开 $30／月 加入对比",
   "model": "Grok 4.7",
-  "text": "≈12.73亿 Token/月API 等值 ≈ $524.76每 $1 ≈ 1,273 万 Token",
-  "calc_row": "xai-supergrok-plus",
-  "title": "计算 Grok SuperGrok Plus · 旧订阅 Grok 4.7 的用量"
+  "text": "≈10.89亿 Token/月API 等值 ≈ $610.68新档位 · 共享周池每 $1 ≈ 3,631 万 Token",
+  "calc_row": "xai-premium-on-grok-4.7-20270101",
+  "title": "计算 Grok Premium · 共享数据开 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
  },
  {
   "table": 2,
   "group": "Grok",
-  "plan_head": "SuperGrok Heavy · 旧订阅 $300／月 加入对比",
+  "plan_head": "Premium · 共享数据关 $30／月 加入对比",
   "model": "Grok 4.7",
-  "text": "≈39.74亿 Token/月API 等值 ≈ $1,735.5每 $1 ≈ 1,325 万 Token",
-  "calc_row": "xai-supergrok-heavy",
-  "title": "计算 Grok SuperGrok Heavy · 旧订阅 Grok 4.7 的用量"
+  "text": "≈3.43亿 Token/月API 等值 ≈ $224.16新档位 · 共享周池每 $1 ≈ 1,144 万 Token",
+  "calc_row": "xai-premium-off-grok-4.7-20270101",
+  "title": "计算 Grok Premium · 共享数据关 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
+ },
+ {
+  "table": 2,
+  "group": "Grok",
+  "plan_head": "Super · 共享数据开 $100／月 加入对比",
+  "model": "Grok 4.7",
+  "text": "≈36.88亿 Token/月API 等值 ≈ $2,309.58新档位 · 共享周池每 $1 ≈ 3,688 万 Token",
+  "calc_row": "xai-super-on-grok-4.7-20270101",
+  "title": "计算 Grok Super · 共享数据开 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
+ },
+ {
+  "table": 2,
+  "group": "Grok",
+  "plan_head": "Super · 共享数据关 $100／月 加入对比",
+  "model": "Grok 4.7",
+  "text": "≈11.98亿 Token/月API 等值 ≈ $768.43新档位 · 共享周池每 $1 ≈ 1,198 万 Token",
+  "calc_row": "xai-super-off-grok-4.7-20270101",
+  "title": "计算 Grok Super · 共享数据关 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
+ },
+ {
+  "table": 2,
+  "group": "Grok",
+  "plan_head": "Ultra · 共享数据开 $200／月 加入对比",
+  "model": "Grok 4.7",
+  "text": "≈75.05亿 Token/月API 等值 ≈ $4,441.88新档位 · 共享周池每 $1 ≈ 3,752 万 Token",
+  "calc_row": "xai-ultra-on-grok-4.7-20270101",
+  "title": "计算 Grok Ultra · 共享数据开 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
+ },
+ {
+  "table": 2,
+  "group": "Grok",
+  "plan_head": "Ultra · 共享数据关 $200／月 加入对比",
+  "model": "Grok 4.7",
+  "text": "≈39.27亿 Token/月API 等值 ≈ $2,392.76新档位 · 共享周池每 $1 ≈ 1,963 万 Token",
+  "calc_row": "xai-ultra-off-grok-4.7-20270101",
+  "title": "计算 Grok Ultra · 共享数据关 Grok 4.7 的用量",
+  "change_kind": "tier_added",
+  "change_text": "新档位 · 共享周池",
+  "change_title": "切换为 The X Subscription 社区实测常规周中位数（按 Data Sharing 开／关分列，剔除 12/22–01/04 假期 2× 促销周）；旧 SuperGrok 系列保留历史归档。"
  },
  {
   "table": 3,
